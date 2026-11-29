@@ -1,5 +1,5 @@
-const CACHE='einsatzlog-v1-7-4-release1';
-const ASSETS=['./','./index.html','./styles-175.css','./main-175.js','./calendar-icons-175.js','./store-172.js','./boot-175.js','./logic.js','./judging.js','./pdf.js','./compensation.js','./asue.js','./date-utils.js','./manifest.webmanifest?v=175','./icon.svg','./icon-512.png','./apple-touch-icon.png'];
+const CACHE='einsatzlog-v1-8-0-beta2';
+const ASSETS=['./','./index.html','./styles-182.css','./main-182.js','./calendar-icons-175.js','./local-accounts-182.js','./workspace-182.js','./store-182.js','./boot-182.js','./account-gate-182.js','./logic.js','./judging.js','./pdf.js','./compensation.js','./asue.js','./date-utils.js','./manifest.webmanifest?v=182','./icon.svg','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('einsatzlog-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const url=new URL(e.request.url);if(e.request.method!=='GET'||url.origin!==location.origin||!url.href.startsWith(self.registration.scope))return;
