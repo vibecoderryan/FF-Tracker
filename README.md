@@ -1,4 +1,11 @@
-# EINSATZ.LOG 1.8.0 Beta 4 – Menü, Lehrgänge und Quartalsabrechnungen
+# EINSATZ.LOG 1.8.0 Beta 5 – Meine App und Geräte-Widgets
+
+## Neu in Beta 5
+- Meine App steht als erster Bereich im Menü und in den Einstellungen. Das kleine Profilsymbol und die doppelte Seitenbezeichnung unter der Hauptnavigation entfallen. Auf Unterseiten bleibt eine beschriftete Zurück-Schaltfläche. Mein Konto bleibt im Menü und in den Einstellungen erreichbar.
+- Einstellungen > Meine App > Widgets: vier wählbare Kennzahlen (Einsätze und Dienststunden inkl. Lehrgänge, jeweils Monat oder Jahr). Standardmäßig keine Freigabe. Erst nach ausdrücklicher Zustimmung wird ein geräteweiter, lokaler Snapshot der ausgewählten Summen gespeichert. Keine Einsatztexte, personenbezogenen Profilfelder oder Vergütungen. Ein Gerät kann jeweils die Freigabe eines Kontos anzeigen. Ein anderes Konto kann die Freigabe ausdrücklich ersetzen. Der Snapshot ist bewusst ohne Anmeldung lesbar und gehört nicht zum JSON-Backup. Die Freigabe kann auch abgemeldet entfernt werden.
+- Nach Abmeldung zeigt die Anmeldeseite die freigegebenen Widgets. „Nur Widgets anzeigen“ öffnet eine separate Ansicht; „Zur Anmeldung“ führt zurück. Der Stand ist mit Datum/Uhrzeit und Zeitraum gekennzeichnet und wird bei Datenaktualisierung im angemeldeten freigebenden Konto erneuert. Kein Hintergrundabgleich; bei Monatswechsel ohne Anmeldung wird der alte Zeitraum gekennzeichnet. Die Ansicht ist nach erfolgreichem PWA-Cacheaufbau offline nutzbar. Es handelt sich nicht um native iOS-Homescreen-Widgets, die eine native WidgetKit-Erweiterung benötigen.
+- Keine Änderung am Kontenspeicher oder am IndexedDB-Schema. Keine Cloud, keine Online-Synchronisierung.
+- Prüfung: 13 Widget-Logikassertionen, 68 Seitenrenderer sowie Menüpriorität, Widget-Berechnung, Freigabe, Anmeldeansicht, Widget-Ansicht und Widerruf in Chromium mit simuliertem Speicher geprüft. Lokale HTTP-Testadresse vom Browser blockiert; echte IndexedDB, Service-Worker-Update und iPhone bleiben ungetestet.
 
 ## Neu in Beta 4
 - Ausgerichtetes Hauptmenü mit festen Symbol-, Text-, Anzahl- und Pfeilspalten; kompakte Unterpunkte; getrennte Arbeits- und Verwaltungsbereiche. Start/Kalender/Einstellungen bleiben direkt über die Navigation erreichbar. Schnellaktionen unter Verwaltung.
@@ -24,7 +31,7 @@ Wenn die optionale Online-Anmeldung von Beta 1 tatsächlich eingerichtet und gen
 ## Kalender und Bedienung
 
 - Obere Hauptnavigation: Start, Kalender, Erfassen, Menü. Einstellungen sind zusätzlich in der Kopfzeile erreichbar. Das Menü enthält wichtige Direktzugriffe und aufklappbare Funktionsgruppen; Fachbereiche lassen sich weiterhin individuell ausblenden.
-- Zurück, aktuelle Seitenbezeichnung und Profillink bleiben im fixierten Kopfbereich verfügbar. Die Hauptnavigation beginnt jeweils einen neuen Navigationspfad; interne Seitenwechsel lassen sich wie gewohnt rückgängig machen.
+- Auf Unterseiten bleibt Zurück im fixierten Kopfbereich verfügbar; Profil über Menü oder Einstellungen. Die Hauptnavigation beginnt jeweils einen neuen Navigationspfad; interne Seitenwechsel lassen sich wie gewohnt rückgängig machen.
 - Im Menü steht eine Funktionssuche zur Verfügung; auch Begriffe aus den Einstellungen wie „Backup“ werden berücksichtigt. Deaktivierte Fachbereiche bleiben ausgeblendet.
 - Auf der Startseite und im Gesamtkalender gibt es die Schaltfläche „Symbole auswählen“. Alternativ: Einstellungen > Kalender oder Meine App > Persönliche Kalendersymbole. Durch Antippen eines Legendeneintrags gelangst du direkt zur Symbolauswahl für diese Kategorie. Auch die Kategorieübersicht in der Bibliothek ist anklickbar. Alle 67 SVG-Symbole bleiben enthalten. Die Einstellungen werden im jeweiligen Arbeitsbereich gespeichert.
 - Kalenderdarstellung (Punkte oder Symbole), Farben, individuelle Kategorien und mehrere Einträge pro Tag bleiben erhalten.
