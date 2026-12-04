@@ -1,3 +1,23 @@
+# EINSATZ.LOG 1.8.4 – Bedienung, Kalender, Statistiken und Daten
+
+Entwicklungsstand auf Basis 1.8.3. Kein Server, keine Online-Synchronisierung, keine native iOS-App. App-interne Widgets bleiben erhalten.
+
+## Neu
+- A1/A2 (Etappe): Bearbeitungsformulare für Aufgaben und Beschaffung; bestehende IDs, Status und Verknüpfungen bleiben erhalten. Dienstvorlagen und Qualifikationen können bearbeitet werden. Bisherige `prompt()`-Eingaben im Hauptmodul durch App-Dialoge ersetzt; bei Lehrgängen und Bekleidung optionale Angaben gruppiert. Noch keine vollständige Vereinheitlichung aller Editoren, insbesondere Bekleidungskorrekturen und komplexe Fachbereichsmasken.
+- B2: Aufklappbarer Monatsabschluss für vergangene Monate, dynamisch berechnet. Kein endgültiger Abschluss, keine Änderung der Daten. Dienststunden folgen dem bisherigen Startdatum-Prinzip, Lehrgangsgutschriften dem jeweiligen Tag.
+- B4/B5: Vorübergehende Kalenderfilter je Ansicht; Eintrag direkt für ausgewählten Tag anlegen. Filter ändern weder Daten noch gespeicherte Kategorien.
+- B6: Startseite & Profile > Kachelgrößen; kompakt oder ganze Zeile für Kennzahlen.
+- C1/C2/C7: Statistikregister als Favoriten markieren, zwei frei wählbare Zeiträume vergleichen, zusätzliche Diagrammtypen Linie/Tabelle. Für nicht passende Daten wird ein geeigneter Typ verwendet; mehr als 24 Monate als Tabelle. Diagrammwahl lokal gespeichert.
+- F1/F3/F8: Einstellbare Backup-Erinnerung, nicht destruktive Datenprüfung, Kontoexport mit Profilangaben und vorhandenen Datensammlungen. Kein Passwort, PIN, Sitzungsschlüssel oder Widget-Freigabe im Export. Ein Import übernimmt Daten, registriert aber kein Konto und stellt keine Zugangsdaten wieder her.
+
+## Installation
+Vorher JSON-Backup erstellen. Alle Dateien direkt in dasselbe GitHub-Repository laden; Website-Adresse beibehalten, keine Website-Daten löschen. Datenbank- und Kontenmodule (Schema 11, 28 Stores) bleiben bytegleich. Die neuen Einstellungen werden als zusätzliche Datensätze im bestehenden Preferences-Store abgelegt. Altes ZIP und Backup aufbewahren. Nicht ausgewählte Pitch-Funktionen sind nicht Teil dieses Updates.
+
+## Testumfang
+JavaScript-Syntax, Modulpfade, ZIP-Integrität; 17 reine Funktionstests; Browser mit synthetischen Testdaten und simuliertem Datenspeicher: 76 Seitenrenderer, 32 Layoutprüfungen (320/390/768/1024 px), Kalenderfilter, Termin-Datum, Monatsabschluss, Bearbeiten von Aufgaben, Beschaffung, Vorlagen und Qualifikationen, Kachelgrößen, Statistikfavoriten, Vergleich, Diagrammformen, Datenprüfung, Backup-Erinnerung, Kontoexport. Der vollständige Test an einer Webadresse scheiterte an der Browser-Richtlinie (ERR_BLOCKED_BY_ADMINISTRATOR). Echte IndexedDB, Service-Worker-Update und iPhone/Safari nicht verifiziert. Kein Test mit persönlichen Nutzerdaten durchgeführt.
+
+---
+
 # EINSATZ.LOG 1.8.3 – Persönliche Ersteinrichtung
 
 - Neue lokale Konten: nach der Registrierung drei Schritte für Design (Classic/Modern/Minimal, Helligkeit, Akzent und Kompaktmodus), sichtbare Fachbereiche und Startseitenmodule. Die Einrichtung kann übersprungen werden; dann bleiben vorhandene Einstellungen bzw. Standardwerte erhalten. Änderungen werden erst beim Abschluss gespeichert. Bei Unterbrechung vor Abschluss beginnt die Einrichtung beim nächsten Öffnen erneut.
