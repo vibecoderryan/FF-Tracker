@@ -1,3 +1,21 @@
+# EINSATZ.LOG 1.8.5 – Bearbeitung und kompakte Formulare
+
+Fortsetzung der freigegebenen Punkte A1/A2 auf Basis von 1.8.4. Keine zusätzlichen Hauptmenüpunkte; die noch nicht ausgewählten Pitch-Ideen sind nicht implementiert.
+
+## Neu
+- Bekleidung EA/JF: vorhandene Ausgaben in einem gemeinsamen App-Formular korrigieren. Nummernprüfung für aktive Ausgaben über beide Abteilungen, Ausgabe-/Rückgabedatum geprüft. Original-ID und zusätzliche Felder erhalten. Bei verknüpften Tausch-/Übertrittsvorgängen sind Identität, Nummer und Datumsangaben absichtlich gesperrt; Größe und Notiz können bearbeitet werden. Die existierende transaktionale Bekleidungsroutine bleibt unverändert.
+- Dienstvorlagen, Qualifikationen und Rückgaben: bei ungültigen Werten oder Speicherfehlern bleibt das Formular mit den Eingaben offen; Fehlerhinweis direkt im Formular. Mehrfaches Absenden während eines laufenden Speichervorgangs wird blockiert.
+- Termine: Serienende nur bei Wiederholung sichtbar, bei Einzelterminen beim Speichern leer. Historische Kategorien bleiben auswählbar. Bei Jahreszielen eigener Fortschritt nur bei manueller Messgröße sichtbar.
+- Öffentlichkeitsarbeit, JF-Ausbildungsnachweise, Wertungsrichter, Auszeichnungen und Wettkämpfe: optionale Angaben zusammengefasst, bereits ausgefüllte Bereiche öffnen sich automatisch. Historische Plattformen und Dienstzuordnungen bleiben bei der Bearbeitung erhalten. Einheitliche Speichern-/Abbrechen-Schaltflächen in den generischen Editoren.
+- A1/A2 weiter umgesetzt, keine Zusicherung einer vollständigen Überarbeitung jedes Formulars. Keine generelle Umstellung von Sicherheits-/Löschbestätigungen.
+
+## Test und Installation
+Alle bisherigen 1.8.4-Interaktionsprüfungen erneut bestanden. Zusätzliche Browserprüfungen mit synthetischen Testdaten: Bekleidungskorrektur, Ablehnung aktiver doppelter Nummer und falscher Daten, geschützte Übertrittshistorie, Qualifikationsvalidierung, Terminserien und historische Kategorie, historische Plattformen, dynamisches Zielfeld. 76 Renderer und 60 Layoutprüfungen (320/390/768/1024 px), simulierte Speicherung. Reale Testadresse weiterhin blockiert; IndexedDB-Persistenz, Service-Worker-Update und iPhone/Safari nicht verifiziert. Konten- und Datenbankmodule unverändert. Kein Test mit persönlichen Daten.
+
+Vorher Backup erstellen, ZIP vollständig in dasselbe Repository-Hauptverzeichnis hochladen, Website-Adresse beibehalten, keine Website-Daten löschen. Online-Synchronisierung deaktiviert. Kein Server nötig. Alte versionierte Dateien dürfen auf GitHub verbleiben.
+
+---
+
 # EINSATZ.LOG 1.8.4 – Bedienung, Kalender, Statistiken und Daten
 
 Entwicklungsstand auf Basis 1.8.3. Kein Server, keine Online-Synchronisierung, keine native iOS-App. App-interne Widgets bleiben erhalten.
