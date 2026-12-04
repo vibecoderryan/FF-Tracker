@@ -1,13 +1,43 @@
-# EINSATZ.LOG 1.8.0 Beta 2 – lokale Konten
+# EINSATZ.LOG 1.8.1 – lokale Konten und Übersichtlichkeit
 
-Diese Version ersetzt die optionale Online-Anmeldung der Beta 1 durch rein lokale Benutzerkonten. Es ist kein Supabase-Projekt erforderlich, es werden keine Authentifizierungsanfragen an einen Server gesendet und es gibt keine Online-Synchronisierung.
+## Update von 1.8.0 Beta 5
+
+- Vor Installation JSON-Datensicherung herunterladen und kontrollieren. Alle Dateien dieses ZIP (einschließlich `.nojekyll`) in das bestehende Repository-Hauptverzeichnis hochladen. Gleichnamige Dateien überschreiben. Website-Adresse nicht ändern, Website-Daten nicht löschen.
+- Die Datenbank bleibt bei Schema 11 mit 28 Speichern, der Kontenspeicher behält denselben Namen und dieselbe Version. Keine Online-Synchronisierung. Konten und Passwörter bleiben gültig. Alte versionierte JS/CSS-Dateien dürfen im Repository bleiben.
+- Menü: Meine App, Fachbereiche, Statistiken, Einstellungen, Daten & System. Fachliche Einstellungen sind aus den Arbeitsbereichen erreichbar. Die Menüsortierung gilt für die sichtbaren Einträge innerhalb von Meine App und Fachbereiche; frühere Reihenfolgen werden weiterhin verwendet.
+- Statistikzentrale: ein gemeinsamer Zeitraum für die allgemeinen Auswertungen und PDF-Berichte. Jahresvergleich, Jahresziele und historische Quartalsabrechnungen behalten ihren jahresbezogenen Umfang. Fachbereichsstatistiken haben weiterhin ihre eigene Zeitraumwahl.
+- Startseite: Monatswechsel oben, direkte Monatswahl, Rückkehr zum aktuellen Monat. Kalendermonat und Monatskennzahlen werden gemeinsam aktualisiert. Die freigegebenen Geräte-Widgets zeigen weiterhin den echten aktuellen Monat.
+- Anmeldung & Sicherheit: Standard 30 Minuten Inaktivität. Einstellbar auf beim Verlassen, 5, 15, 30 oder 60 Minuten. Innerhalb der Frist kann die lokale Sitzung auch nach einem Neuladen fortgesetzt werden. Optionale PIN mit 4 oder 6 Ziffern, Einrichtung mit aktuellem Passwort. Nach fünf falschen PIN-Eingaben muss das Passwort verwendet werden. Passwortwechsel deaktiviert eine vorherige PIN. App jetzt sperren behält den letzten Kontobezug; Abmelden / Konto wechseln beendet die Sitzung und verlangt Benutzername und Passwort.
+- Die Sitzung verwendet einen zufälligen lokalen Sitzungstoken; PIN und Passwort werden mit gesalzener PBKDF2-Prüfsumme gespeichert. Dies ist ein lokaler Bedienungsschutz, keine Verschlüsselung der IndexedDB und kein Schutz gegen Personen, die Browser-Speicher direkt manipulieren können. Auf gemeinsam genutzten Geräten bewusst abmelden.
+- Tests: JS-Syntax, Paketintegrität, Browser mit simuliertem Datenspeicher und Beispieldaten (74 Renderer, Monatswechsel, Menüs, Statistikregister, PIN-Formular), Kontenlogik mit realer WebCrypto und simuliertem IndexedDB. Kein tatsächlicher Safari-, Service-Worker- oder IndexedDB-Persistenztest; Testadresse blockiert. Native iOS-Widgets und Leitstellenanbindung nicht Bestandteil dieses Updates.
+
+## Vorherige Versionshistorie
+
+# EINSATZ.LOG 1.8.0 Beta 5 – Meine App und Geräte-Widgets
+
+## Neu in Beta 5
+- Meine App steht als erster Bereich im Menü und in den Einstellungen. Das kleine Profilsymbol und die doppelte Seitenbezeichnung unter der Hauptnavigation entfallen. Auf Unterseiten bleibt eine beschriftete Zurück-Schaltfläche. Mein Konto bleibt im Menü und in den Einstellungen erreichbar.
+- Einstellungen > Meine App > Widgets: vier wählbare Kennzahlen (Einsätze und Dienststunden inkl. Lehrgänge, jeweils Monat oder Jahr). Standardmäßig keine Freigabe. Erst nach ausdrücklicher Zustimmung wird ein geräteweiter, lokaler Snapshot der ausgewählten Summen gespeichert. Keine Einsatztexte, personenbezogenen Profilfelder oder Vergütungen. Ein Gerät kann jeweils die Freigabe eines Kontos anzeigen. Ein anderes Konto kann die Freigabe ausdrücklich ersetzen. Der Snapshot ist bewusst ohne Anmeldung lesbar und gehört nicht zum JSON-Backup. Die Freigabe kann auch abgemeldet entfernt werden.
+- Nach Abmeldung zeigt die Anmeldeseite die freigegebenen Widgets. „Nur Widgets anzeigen“ öffnet eine separate Ansicht; „Zur Anmeldung“ führt zurück. Der Stand ist mit Datum/Uhrzeit und Zeitraum gekennzeichnet und wird bei Datenaktualisierung im angemeldeten freigebenden Konto erneuert. Kein Hintergrundabgleich; bei Monatswechsel ohne Anmeldung wird der alte Zeitraum gekennzeichnet. Die Ansicht ist nach erfolgreichem PWA-Cacheaufbau offline nutzbar. Es handelt sich nicht um native iOS-Homescreen-Widgets, die eine native WidgetKit-Erweiterung benötigen.
+- Keine Änderung am Kontenspeicher oder am IndexedDB-Schema. Keine Cloud, keine Online-Synchronisierung.
+- Prüfung: 13 Widget-Logikassertionen, 68 Seitenrenderer sowie Menüpriorität, Widget-Berechnung, Freigabe, Anmeldeansicht, Widget-Ansicht und Widerruf in Chromium mit simuliertem Speicher geprüft. Lokale HTTP-Testadresse vom Browser blockiert; echte IndexedDB, Service-Worker-Update und iPhone bleiben ungetestet.
+
+## Neu in Beta 4
+- Ausgerichtetes Hauptmenü mit festen Symbol-, Text-, Anzahl- und Pfeilspalten; kompakte Unterpunkte; getrennte Arbeits- und Verwaltungsbereiche. Start/Kalender/Einstellungen bleiben direkt über die Navigation erreichbar. Schnellaktionen unter Verwaltung.
+- Abgeschlossene und geplante Lehrgänge erscheinen an sämtlichen Tagen ihres Zeitraums im Kalender, auch rückwirkend; abgesagte Lehrgänge werden ausgeblendet. Direkte Monatsauswahl. Bestehende Lehrgänge sind bearbeitbar.
+- Nur abgeschlossene Lehrgänge mit erfassten Stunden werden zusätzlich angerechnet. Vorhandene Dienste können im Lehrgangsformular zugeordnet werden; ihre Dauer wird von der zusätzlich anzurechnenden Zeit abgezogen. Zusätzliche Stunden werden gleichmäßig über die Kalendertage verteilt, mit minutengenauer Restsummenverteilung. Bei abweichenden realen Tageszeiten handelt es sich damit um eine rechnerische Zuordnung. Kein künstlicher Diensteintrag und keine zusätzliche automatische Vergütung. Vorhandene nicht zugeordnete Dienste werden nicht automatisch verändert; Zuordnung bei möglicherweise doppelter Erfassung prüfen.
+- Jahresabrechnung unter Menü > Statistiken & Berichte > Jahresabrechnung: freie Jahresauswahl (1900–2200), Überweisungen je Quartal, Teilzahlungen, Bearbeiten/Löschen, optionale Daten und Notizen, manuell gesetzter Auszahlungsstatus. Soll und dokumentiertes Ist sind unabhängig; alte Auszahlungskennzeichen bleiben erhalten. Nicht dokumentierte Beträge werden nicht als bekannte Nullzahlungen behandelt.
+- Keine neue Datenbankschemaversion. Die Felder in `courses` und `payouts` sind optional/ergänzend, lokale Konten und bestehende Datensätze bleiben unverändert. Kein Backend, kein Online-Abgleich.
+
+## Prüfung
+20 reine Rechen-/Zuordnungstests und UI-Prüfungen mit synthetischen Testdaten und simuliertem Datenspeicher (67 Seitenrenderer, Menüausrichtung bei vier Bildschirmbreiten, Lehrgangserfassung und Teilzahlungen/Änderungen). Reale IndexedDB-Persistenz, Service-Worker-Update und Safari/iPhone nicht vollständig geprüft: Browser-Testadresse blockiert. Vor dem Update sichern.
 
 ## Installation / Update (GitHub Pages oder Netlify)
 
 1. In der bisherigen funktionierenden Version ein JSON-Backup erstellen und sicher außerhalb der App aufbewahren. Nicht öffentlich bei GitHub hochladen.
 2. ZIP vollständig entpacken; alle enthaltenen Dateien direkt in dasselbe Website-Hauptverzeichnis hochladen und gleichnamige Dateien ersetzen. Die Dateien in diesem ZIP haben keine Unterordner. Die vorhandene Webadresse, Browserinstallation und Website-Daten nicht ändern oder löschen.
 3. Nach Veröffentlichung die App neu öffnen. Bei einem alten zwischengespeicherten Stand alle App-Fenster schließen und erneut online öffnen. Der Service Worker aktualisiert die App-Dateien.
-4. Beim ersten Start Feuerwehr, Gemeinde, Name und Passwort angeben. Ein eigener Benutzername ist optional; sonst wird der Name verwendet (maximal 80 Zeichen). Das Passwort muss mindestens 8 Zeichen haben und zur Kontrolle wiederholt werden. Es ist keine E-Mail-Adresse nötig.
+4. Wenn bereits ein lokales Konto besteht, wie gewohnt anmelden. Nur beim allerersten Start Feuerwehr, Gemeinde, Name und Passwort angeben. Ein eigener Benutzername ist optional; sonst wird der Name verwendet (maximal 80 Zeichen). Das Passwort muss mindestens 8 Zeichen haben und zur Kontrolle wiederholt werden. Es ist keine E-Mail-Adresse nötig.
 5. Das erste lokale Konto öffnet direkt die bestehende Datenbank `einsatzlog-db` (Schema 11, 28 Datenbereiche), ohne Kopieren oder Löschen. Kontrolliere die bisherigen Einträge und Einstellungen. Weitere lokale Konten verwenden getrennte Datenbanken und beginnen ohne persönliche Einträge.
 6. Nach Abmeldung oder Neuladen mit Benutzername und Passwort anmelden. Unter Einstellungen > Mein Konto kann das Profil einschließlich Benutzername und Passwort geändert werden. Dafür ist das aktuelle Passwort erforderlich.
 
@@ -16,8 +46,9 @@ Wenn die optionale Online-Anmeldung von Beta 1 tatsächlich eingerichtet und gen
 ## Kalender und Bedienung
 
 - Obere Hauptnavigation: Start, Kalender, Erfassen, Menü. Einstellungen sind zusätzlich in der Kopfzeile erreichbar. Das Menü enthält wichtige Direktzugriffe und aufklappbare Funktionsgruppen; Fachbereiche lassen sich weiterhin individuell ausblenden.
-- Die Zurück-Funktion befindet sich direkt unter der Hauptnavigation, ebenso der Link zum persönlichen Profil.
-- Auf der Startseite und im Gesamtkalender gibt es die Schaltfläche „Symbole auswählen“. Alternativ: Einstellungen > Kalender oder Meine App > Persönliche Kalendersymbole. Alle 67 SVG-Symbole bleiben enthalten. Die Einstellungen werden im jeweiligen Arbeitsbereich gespeichert.
+- Auf Unterseiten bleibt Zurück im fixierten Kopfbereich verfügbar; Profil über Menü oder Einstellungen. Die Hauptnavigation beginnt jeweils einen neuen Navigationspfad; interne Seitenwechsel lassen sich wie gewohnt rückgängig machen.
+- Im Menü steht eine Funktionssuche zur Verfügung; auch Begriffe aus den Einstellungen wie „Backup“ werden berücksichtigt. Deaktivierte Fachbereiche bleiben ausgeblendet.
+- Auf der Startseite und im Gesamtkalender gibt es die Schaltfläche „Symbole auswählen“. Alternativ: Einstellungen > Kalender oder Meine App > Persönliche Kalendersymbole. Durch Antippen eines Legendeneintrags gelangst du direkt zur Symbolauswahl für diese Kategorie. Auch die Kategorieübersicht in der Bibliothek ist anklickbar. Alle 67 SVG-Symbole bleiben enthalten. Die Einstellungen werden im jeweiligen Arbeitsbereich gespeichert.
 - Kalenderdarstellung (Punkte oder Symbole), Farben, individuelle Kategorien und mehrere Einträge pro Tag bleiben erhalten.
 - Vorhandene Funktionen, Einstellungen und Datenbankstruktur bleiben im Paket. Keine zusätzliche Migration der 28 bestehenden Datenspeicher.
 
@@ -27,6 +58,13 @@ Lokale Konten sind eine Zugangssperre der App-Oberfläche, keine Verschlüsselun
 
 JSON-Backups enthalten wie bisher die Daten des gerade geöffneten Arbeitsbereichs, nicht die Kontenregistrierung und Passwortprüfsummen. Auf einem anderen Gerät muss ein lokales Konto separat angelegt und das passende Backup manuell importiert werden. Es findet kein geräteübergreifender Abgleich statt. Eine Kopie im privaten GitHub-Repository ist kein Ersatz für ein Datenbackup.
 
+## Neuerungen bei Anmeldung und Backup
+
+- Auf der Anmeldemaske kann das Passwort bei Bedarf sichtbar gemacht werden. Die Einrichtung des ersten Kontos und das Anlegen weiterer Konten werden eindeutig unterschieden.
+- Backups werden in einer gemeinsamen Lesetransaktion erzeugt; der Dateiname enthält eine kurze lokale Kontokennung und das Datum.
+- Beim Notfall-Import werden nur ausdrücklich in der Sicherung vorhandene Datenbereiche ersetzt. Neuere Bereiche, die in älteren Backups fehlen, bleiben unverändert. Eine ausdrücklich enthaltene leere Liste ersetzt den zugehörigen Bereich weiterhin vollständig. Vor dem Import unbedingt sichern.
+- Fehlerhafte Datensätze und doppelte IDs innerhalb eines Backup-Datenbereichs werden vor der Übernahme abgelehnt. Der reguläre abgleichende Import bleibt der empfohlene Weg.
+
 ## Prüfstatus
 
-JavaScript-Syntax, Paketinhalt und ZIP-Integrität geprüft. Konto- und Passwortlogik mit realer WebCrypto und simuliertem IndexedDB getestet. Die App-Oberfläche und alle 67 Seitenrenderer wurden in Chromium mit synthetischen Testdaten und simuliertem Datenspeicher geprüft, darunter Kalender/Symbolauswahl, Menü, Profileingabemaske, Design und Fachbereichsfilter. Die tatsächliche Browsernavigation zur Testadresse wurde durch die Testumgebung blockiert; reale IndexedDB-Persistenz, Service-Worker-Offline-Start und Safari/iPhone bleiben zu testen. Dies ist eine Beta-Version, kein vollständig verifiziertes Produktiv-Release.
+JavaScript-Syntax und ZIP-Integrität geprüft. Chromium-DOM-Tests mit simuliertem Datenspeicher: alle 67 Seitenrenderer, Menüsuche und Filter, direkter Kategorie-Symbolzugang, Speichern der Symbolauswahl, Zurück und Hauptnavigation sowie Menübreiten 320/390/768/1024 px. Die Backup-Logik wurde mit einer simulierten IndexedDB-Transaktion getestet (konsistenter Export, ältere Sicherung, explizit leere Bereiche, doppelte IDs, fehlerhafte Datensätze). Die lokale HTTP-Adresse war durch die Browser-Richtlinie gesperrt; reale IndexedDB-Persistenz, Service-Worker-Offline-Start, die komplette Anmeldung und Safari/iPhone bleiben in dieser Version praktisch zu testen. Keine Online-Synchronisierung und keine Live-Anbindung an die Leitstelle. Dies ist eine Beta-Version, kein vollständig verifiziertes Produktiv-Release.
