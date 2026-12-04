@@ -1,3 +1,28 @@
+# EINSATZ.LOG 1.8.6 – Persönliche Arbeitsoberfläche
+
+Update auf Basis von 1.8.5. Alle Dateien direkt im bestehenden GitHub-Pages-Repository bzw. auf Netlify bereitstellen. Vor dem Update ein JSON-Backup erstellen. Website-Adresse und Website-Daten nicht ändern/löschen. Keine Serverkosten, keine Online-Synchronisierung.
+
+## Neu in 1.8.6
+- PIN zuerst nach Ablauf der Sitzung, Sperren und auch ausdrücklich Abmelden; Passwortanmeldung weiterhin erreichbar. Beim Update ohne gespeicherte letzte Kontokennung wird bei genau einem lokalen Konto mit aktiver PIN dessen PIN-Ansicht geöffnet. Bei mehreren Konten ohne eindeutige letzte Kontokennung bleibt die Passwortanmeldung nötig. Die Sitzung wird beim Abmelden weiterhin invalidiert; lediglich die letzte Kontokennung bleibt erhalten. Fünf falsche PIN-Versuche erfordern wie bisher das Passwort. Lokale Daten sind weiterhin nicht verschlüsselt.
+- Einheitliche Seitenköpfe mit Zurück-Schaltfläche und kontextbezogenen Einstellungen; kein zusätzliches Hauptmenü. Kalender- und Startseiten-Einstellungszugänge nicht doppelt anzeigen.
+- Einstellungen > Meine App > Persönliche Funktionen: optionale persönliche Arbeitsbereiche (Aufgaben, Vergütung, Lehrgänge, Auszeichnungen, Wettkämpfe, Jahresziele, Hall of Fame) ein-/ausblenden, kompakte Liste oder ausführliche Karten wählen. Keine Löschung; Kernfunktionen Einsätze, Dienststunden und Kalender bleiben in dieser Version sichtbar. Historische Vergütungen, Gesamtberechnungen und vollständige Exporte bleiben erhalten.
+- Gemeinsame Listenelemente mit Drei-Punkte-Details/Aktionen. Bei unterstützten Editoren direkt auf die Zeile tippen. Dienste können als neuer, noch nicht gespeicherter Formularentwurf dupliziert werden. Nicht sämtliche Spezialansichten sind auf dieses Muster umgestellt.
+- Einheitliche, kurze Statusmeldungen ohne Stapelung; wichtige Sicherheitsbestätigungen, Fehlerdialoge und ausführliche Importergebnisse bleiben erhalten.
+- Gesamtkalender: Monatsraster/Agenda umschalten, bestehende Schnellfilter und Kategorien berücksichtigen. Direkt aus einem Agenda-Tag neue Einträge erfassen. Startseitenkalender unverändert als Monatsraster.
+- Startseite: optionaler Vergleich zum Vormonat (Einsätze, Dienststunden, Dienste), für aktuellen Monat gleiche Zahl an Kalendertagen. Jahresübersicht und Aktivitätskarte im Statistikregister Übersicht, unter Statistikmodule separat ein-/ausblendbar. Jahresübersicht springt in die ausgewählte Monatsansicht. Aktivitätskarte zählt Einsätze und Dienste pro Tag inkl. zusätzlicher Lehrgangsstunden; mehrtägige Dienste markieren alle betroffenen Tage. Monatliche Stundensummen verwenden die bisherige Zuordnung zum Dienstbeginn.
+- PDF-Monatsbericht aus dem Monatsabschluss (abgeschlossene Monate). Jahresziele: zusätzliche automatische Messgrößen (Dienste, abgeschlossene Lehrgänge, Lehrgangsstunden, aktive Tage).
+- Daten & System: aufklappbare Datenbestandsübersicht über alle 28 Datenspeicher; enthält auch Einstellungen und Papierkorb.
+
+## Prüfung und Grenzen
+- JavaScript-Syntax aller Module, Verweise im Service Worker und ZIP-Integrität geprüft.
+- 77 Renderer und 96 Layoutprüfungen (Classic/Modern/Minimal, 320/390/768/1024 px), Agenda, Duplizieren, Funktionsprofile, Karten, Monatsvergleich, Zieloptionen und erzeugte PDF mit synthetischen Testdaten und simuliertem Datenspeicher geprüft.
+- Vier Prüfpfade der PIN-Anzeige/Passwortalternative/Ein-Konto-Fallback/Abmeldung mit simuliertem Kontospeicher. Passwort- und PIN-Kryptografie sowie Kontendatenbankschema unverändert; Kontenmodul um Nur-ein-Konto-Erkennung ergänzt. Echte IndexedDB, Service-Worker-Update und iPhone/Safari nicht in dieser Umgebung vollständig geprüft: lokale und virtuelle Testadresse werden vom Browser blockiert.
+- Keine neue Datenbankschema-Version. Die Datenspeicher und das bestehende Speichermodul sind unverändert. Neue Einstellungen werden ergänzend als Präferenz-Datensätze angelegt. Kein automatischer Import oder Löschvorgang durch diese Erweiterungen.
+
+---
+
+## Frühere Versionshinweise (historisch)
+
 # EINSATZ.LOG 1.8.5 – Bearbeitung und kompakte Formulare
 
 Fortsetzung der freigegebenen Punkte A1/A2 auf Basis von 1.8.4. Keine zusätzlichen Hauptmenüpunkte; die noch nicht ausgewählten Pitch-Ideen sind nicht implementiert.
