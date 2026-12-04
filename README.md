@@ -1,3 +1,19 @@
+# EINSATZ.LOG 1.8.7 – Aktivitätskarte und Design
+
+Update auf Basis von 1.8.6. Vor dem Update ein JSON-Backup erstellen; die bestehende Website-Adresse beibehalten. Alle Dateien direkt im Repository bzw. auf Netlify bereitstellen. Keine Änderung der Datenbankschema-Version oder Datenmigration.
+
+## Neu
+- Aktivitätskarte: alle zwölf Monate im kompakten Raster, Wochenbeginn Montag, inklusive Schaltjahr. Skala relativ zum Durchschnitt der Tage mit mindestens einem Eintrag. Jeder positive Wert erhält mindestens Stufe 1; zukünftige Tage ohne Eintrag sind umrandet. Gezählt werden weiterhin Einsätze, Dienste und zusätzliche Lehrgangsanrechnungen, nicht Dienststunden als Gewichtung.
+- Login, PIN, Kontoerstellung, Einrichtungsassistent und Geräte-Widgets folgen der persönlichen Farb- und Stilwahl. Vor der Anmeldung werden ausschließlich die drei vorhandenen Darstellungs-Präferenzdatensätze des zuletzt genutzten (oder einzigen) Kontos gelesen, ohne Schreibzugriff. Wenn die Auswahl nicht eindeutig oder nicht lesbar ist, gilt Classic/Dunkel. PIN- und Passwortlogik unverändert.
+- Redundante Hinweise entfernt, einige weitere gekürzt; komplexe Erläuterungen zur Aktivität und Diagrammauswahl sind aufklappbar. Sicherheits-, Daten- und Vergütungshinweise bleiben erhalten.
+
+## Prüfungen
+- Jahresraster und Skala mit dünner Belegung, Ausreißern, Schaltjahr und zukünftigen Tagen geprüft.
+- 77 Seitenrenderer und 96 Layoutprüfungen, 54 Anmelde-/PIN-/Registrierungs-Designprüfungen, Systemmodus-Wechsel sowie bestehende Tests für Agenda, PDF und Monatsvergleich mit synthetischen Testdaten bestanden.
+- Echte IndexedDB und Safari auf einem iPhone sowie Service-Worker-Update nicht vollständig geprüft. Keine echten Nutzerdaten in Tests verwendet. Das Speichermodul ist byteidentisch mit 1.8.6; das Kontenmodul wurde nur um den lesenden Zugriff auf Darstellungspräferenzen ergänzt.
+
+---
+
 # EINSATZ.LOG 1.8.6 – Persönliche Arbeitsoberfläche
 
 Update auf Basis von 1.8.5. Alle Dateien direkt im bestehenden GitHub-Pages-Repository bzw. auf Netlify bereitstellen. Vor dem Update ein JSON-Backup erstellen. Website-Adresse und Website-Daten nicht ändern/löschen. Keine Serverkosten, keine Online-Synchronisierung.
