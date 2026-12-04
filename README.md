@@ -1,3 +1,13 @@
+# EINSATZ.LOG 1.8.2 – Dienstverwaltung und UI-Korrekturen
+
+- Vor Installation JSON-Backup erstellen. Alle Dateien in dasselbe GitHub-Repository bzw. auf dieselbe Netlify-Seite hochladen. Keine Website-Daten löschen.
+- Dienstvorlagen offen am Seitenanfang; Heute buchen speichert direkt ohne Rückgängig-Dialog, Anpassen füllt das Formular für einen anderen Tag oder abweichende Zeiten. Vorlagenverwaltung und Kategorien über Dienste → Anpassen. Bereits gespeicherte Dienste über Bearbeiten in einem vollständigen Formular ändern. Die ursprüngliche ID und unbekannte bestehende Felder bleiben erhalten. Historische Vergütungssätze werden beim Bearbeiten angezeigt; bei alten Einträgen ohne gespeicherten Satz bleibt bei unveränderter Vergütungsart der gespeicherte Betrag erhalten.
+- Monatsauswahl und Rückkehr zum aktuellen Monat auf schmalen Displays untereinander; Konto- und Sicherheitskarten mit unterschiedlichen Symbolen und vereinheitlichten Rändern. Formular- und Diagrammgrößen für schmale Displays angepasst.
+- Datenbank-, Konto- und Sitzungsdateien unverändert. Keine Online-Synchronisierung. Neue Cache-Version und versionierte Einstiegspunkte. Alte versionierte Dateien dürfen auf GitHub bleiben.
+- Tests mit simuliertem Datenspeicher; echte HTTPS-Testnavigation war durch die Browserumgebung blockiert. Reale IndexedDB-Persistenz, Service Worker und Safari müssen auf dem Gerät geprüft werden.
+
+---
+
 # EINSATZ.LOG 1.8.1 – lokale Konten und Übersichtlichkeit
 
 ## Update von 1.8.0 Beta 5
