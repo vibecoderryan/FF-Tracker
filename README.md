@@ -1,3 +1,13 @@
+# EINSATZ.LOG 1.8.3 – Persönliche Ersteinrichtung
+
+- Neue lokale Konten: nach der Registrierung drei Schritte für Design (Classic/Modern/Minimal, Helligkeit, Akzent und Kompaktmodus), sichtbare Fachbereiche und Startseitenmodule. Die Einrichtung kann übersprungen werden; dann bleiben vorhandene Einstellungen bzw. Standardwerte erhalten. Änderungen werden erst beim Abschluss gespeichert. Bei Unterbrechung vor Abschluss beginnt die Einrichtung beim nächsten Öffnen erneut.
+- Bereits vor 1.8.3 angelegte Konten erhalten ausschließlich ein einmaliges, überspringbares dreiteiliges Tutorial. Die Einführung lässt sich über Menü → Daten & System erneut aufrufen. Abschluss/Überspringen wird pro Konto gespeichert. Keine neue Widget-Freigabe durch den Assistenten.
+- Bestehende Konten behalten ihre Kennungen, Datenbankzuordnung, Passwort- und PIN-Daten. Neue Konten erhalten lediglich eine Kennzeichnung für die Ersteinrichtung. Der Assistent schreibt ausschließlich in den vorhandenen Präferenzspeicher; die fünf ausgewählten Einstellungen und der Abschlussstatus werden in einer Transaktion gespeichert. Andere Felder werden nicht überschrieben. Das Datenbankschema (11, 28 Speicher) bleibt gleich; die reguläre Papierkorb-Aufbewahrung bleibt wie bisher.
+- Tests: JavaScript-Syntax; Browser-Interaktion mit simuliertem Präferenzspeicher einschließlich tatsächlicher Speicherroutine, Rückwärtsnavigation, Farbvorschau, Überspringen, Tutorialstatus, erneute Einführung, Erhalt zusätzlicher Felder und Layout auf vier Breiten. Regression der Dienstverwaltung und 55 Layoutprüfungen erfolgreich. Echte HTTPS-Testnavigation war durch die Browser-Richtlinie blockiert. Reale IndexedDB-Persistenz, Service Worker und Safari auf dem iPhone sind nicht verifiziert.
+- Vor Installation JSON-Backup erstellen. Dateien in dasselbe Repository-Hauptverzeichnis hochladen; Website-Adresse beibehalten, keine Website-Daten löschen. Online-Synchronisierung bleibt deaktiviert. Alte versionierte Dateien dürfen auf GitHub verbleiben.
+
+---
+
 # EINSATZ.LOG 1.8.2 – Dienstverwaltung und UI-Korrekturen
 
 - Vor Installation JSON-Backup erstellen. Alle Dateien in dasselbe GitHub-Repository bzw. auf dieselbe Netlify-Seite hochladen. Keine Website-Daten löschen.
