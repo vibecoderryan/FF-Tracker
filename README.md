@@ -216,3 +216,8 @@ JavaScript-Syntax und ZIP-Integrität geprüft. Chromium-DOM-Tests mit simuliert
 - Datenbank- und Kontenmodule, PDF-Generator, Sitzungs- und Widgetmodule unverändert. Kein neuer Online-Dienst; Leitstellenidee vorgemerkt. Versionierter Cache und Einstiegsmodule aktualisiert.
 - Geprüft: JavaScript-Syntax, Cache-Dateiliste und ZIP-Integrität; Chromium mit synthetischen Datensätzen und simuliertem Speicher: Menü-Reihenfolge, Berichtsartenauswahl, PDF-Vorschau mit PDF-Dateisignatur, Sichtbarkeit der Fachbereichsregister, Aufgaben-Detaildialog, Doppelspeicherung, Abbrechen/Bestätigen beim Verlassen eines Formulars, Menü-Layout bei 320/390/768/1024 px. Echte IndexedDB, Service-Worker-Lebenszyklus, Safari und Laufzeitmessungen bleiben offen; HTTP-Testadresse in der Umgebung blockiert.
 - Weiter offen: vollständige Vereinheitlichung der Spezialformulare und dauerhafter Entwurfsschutz. Für 1.10.0 bleiben B01, B02, B04, B06, B09 vorgemerkt. Vor dem Update eine JSON-Sicherung erstellen, bisherige Website-Adresse beibehalten, alle Dateien hochladen.
+
+## FF-Tracker 1.10.0
+- Menübeschreibungen aus 1.9.1 wiederhergestellt, Berichtexport bleibt dritter Arbeitsbereich.
+- Jahresrückblick, optionale Wochentagszuordnung für Dienstvorlagen, Tätigkeitsbuch, lokale gespeicherte Filter für Einsätze, Dienste, Verlauf und globale Suche, verbesserte Suche mit Zeitfiltern und Mehrwortsuche.
+- Bestehende Datenbanknamen, Schema, Konten und Backup-Format bleiben erhalten. Vor Update JSON sichern; gleiche URL beibehalten.
