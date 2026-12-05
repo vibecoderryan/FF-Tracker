@@ -1,3 +1,12 @@
+# FF-Tracker 1.9.0 – Lokaler Betrieb, PDF und Diagramme
+
+- Lokale Ausrichtung ohne Online-Synchronisierung oder geplante Online-Konten. Die Leitstelle Lausitz bleibt als zukünftiges, nicht angebundenes Vorhaben dokumentiert (Miersdorf/Zeuthen, gemeinsamer Vorschlag Miersdorf); der Platzhalter erscheint nicht mehr in der Navigation. Die PWA benötigt weiterhin die bestehende Hosting-Adresse für Installation und Updates.
+- PDF: dezente App-Kennung, persönliche Urheberschaft als kleine, nicht fett gedruckte Zeile, optional mit den persönlichen Angaben ausblendbar.
+- Plus-/Minus-Saldo: symmetrischer Maßstab, durchgehende beschriftete Nullachse, kein Balken bei 0. PDF-Diagramme mit negativen Werten haben ebenfalls eine Nullachse mit einheitlichem Maßstab.
+- Keine Änderung von IndexedDB-Schema, Kontenschlüsseln oder Backup-Format. Vor dem Update JSON-Backup erstellen. Dateien vollständig am bisherigen Ort bereitstellen.
+
+## Ältere Versionshinweise
+
 # FF-Tracker 1.8.9 – Name, Berichtskopf und Bedienkomfort
 
 - Neuer sichtbarer Name: FF-Tracker. Manifest, Anmeldung, Einrichtung, Navigation und PDF-Kopf/-Fuß sowie Exportdateinamen aktualisiert.
