@@ -1,3 +1,14 @@
+# FF-Tracker 1.8.9 – Name, Berichtskopf und Bedienkomfort
+
+- Neuer sichtbarer Name: FF-Tracker. Manifest, Anmeldung, Einrichtung, Navigation und PDF-Kopf/-Fuß sowie Exportdateinamen aktualisiert.
+- Bestehende IndexedDB-Namen, Kontenzuordnung, Sitzungs- und Widget-Schlüssel, Präferenz-IDs und JSON-Backup-Format `einsatzlog` bleiben erhalten.
+- PDF-Metadaten: Bereich, Datenbestand (Zeitraum/Filter und Anzahl, soweit verfügbar), Feuerwehr und optional Name. Die vorhandene Einstellung für persönliche Angaben blendet Feuerwehr und Name aus.
+- Redundante Erläuterungen in Navigation und Export reduziert; ausgewählte gewöhnliche Fehlermeldungen als Toast, Sicherheitsbestätigungen bleiben.
+- Offline-Navigation nutzt bei Serverfehlern die gecachte App.
+- Vor dem Update JSON-Backup erstellen. Alle Dateien hochladen, bisherige Website-Adresse und Pfad unverändert lassen. Bestehende Home-Bildschirm-Installationen können den alten Namen behalten.
+
+## Ältere Versionshinweise (historische Produktbezeichnung)
+
 # EINSATZ.LOG 1.8.7 – Aktivitätskarte und Design
 
 Update auf Basis von 1.8.6. Vor dem Update ein JSON-Backup erstellen; die bestehende Website-Adresse beibehalten. Alle Dateien direkt im Repository bzw. auf Netlify bereitstellen. Keine Änderung der Datenbankschema-Version oder Datenmigration.

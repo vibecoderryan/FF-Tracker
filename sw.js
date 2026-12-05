@@ -1,9 +1,9 @@
-const CACHE='einsatzlog-v1-8-8';
-const ASSETS=['./','./index.html','./styles-188.css','./main-188.js','./theme-187.js','./activity-187.js','./quality-184.js','./onboarding-187.js','./widgets-185.js','./session-181.js','./calendar-icons-175.js','./local-accounts-188.js','./workspace-183.js','./store-184.js','./boot-188.js','./account-gate-188.js','./logic.js','./judging.js','./pdf-188.js','./compensation.js','./asue.js','./date-utils.js','./records-184.js','./manifest.webmanifest?v=188','./icon.svg','./icon-512.png','./apple-touch-icon.png'];
+const CACHE='einsatzlog-v1-8-9';
+const ASSETS=['./','./index.html','./styles-189.css','./main-189.js','./theme-187.js','./activity-187.js','./quality-184.js','./onboarding-189.js','./widgets-185.js','./session-181.js','./calendar-icons-175.js','./local-accounts-188.js','./workspace-183.js','./store-184.js','./boot-189.js','./account-gate-189.js','./logic.js','./judging.js','./pdf-189.js','./compensation.js','./asue.js','./date-utils.js','./records-184.js','./manifest.webmanifest?v=189','./icon.svg','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('einsatzlog-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const url=new URL(e.request.url);if(e.request.method!=='GET'||url.origin!==location.origin||!url.href.startsWith(self.registration.scope))return;
- if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html'))).then(r=>r||new Response('EINSATZ.LOG ist offline. Bitte einmal online öffnen.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})));return;}
+ if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{if(r.status>=500)throw Error("Server nicht verfügbar");return r}).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html'))).then(r=>r||new Response('FF-Tracker ist offline. Bitte einmal online öffnen.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})));return;}
  const known=ASSETS.some(path=>new URL(path,self.registration.scope).href===url.href);if(!known)return;
  e.respondWith(caches.open(CACHE).then(async c=>(await c.match(e.request))||fetch(e.request)));
 });
