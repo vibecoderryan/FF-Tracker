@@ -1,3 +1,15 @@
+FF-Tracker 1.11.2 – 15.12.2026
+
+STARTSEITE
+- Auswahl des aktiven Arbeitsbereichs und Schaltfläche „Arbeitsbereiche verwalten“ aus Standard- und individuellen Startseiten entfernt.
+- Profilwechsel weiterhin unter Einstellungen > Meine App > Arbeitsbereiche & Profile; bestehende Anpassen-Schaltfläche und Profileinstellungen bleiben verfügbar.
+- Tutorial an den neuen Weg zur Profilverwaltung angepasst.
+- Keine Änderung am App-Icon, den gespeicherten Profilen, Datenbank oder Erinnerungen. Versionierte Dateien und Offline-Cache aktualisiert.
+
+Prüfung: Syntax aller JS-Module, Import- und Cache-Pfade sowie statische Prüfung der Startseiten und Profilverwaltung bestanden. Kein realer iPhone-Test.
+
+--- Vorherige Version ---
+
 FF-Tracker 1.11.1 – 15.12.2026
 
 TUTORIAL & ERINNERUNGEN
