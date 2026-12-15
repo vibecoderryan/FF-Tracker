@@ -1,3 +1,21 @@
+FF-Tracker 1.11.0 – 15.12.2026
+
+PERSONALISIERUNG
+- Neue lokale Arbeitsbereichsprofile unter Einstellungen > Meine App > Arbeitsbereiche & Profile sowie direkt auf der Startseite.
+- Vorlagen: Feuerwehr allgemein, Dienstverpflegung, Technik & Beschaffung, Dienst- & Schutzbekleidung, Jugendfeuerwehr, Wertungsrichter, Öffentlichkeitsarbeit, Organisation, Lehrgänge, jede vorhandene Dienstkategorie und ein leeres individuelles Profil.
+- Profile frei benennen, erstellen, wechseln, duplizieren und löschen; Standardprofil jederzeit verfügbar.
+- Kacheln fachbereichsübergreifend auswählen, sortieren und kompakt oder über die gesamte Breite darstellen. Monats-, Jahres- und Bestandskennzahlen werden ausdrücklich unterschieden.
+- Fachbereichsbezogene Dienststunden und Dienstanzahlen nach exakter Zuordnung zur vorhandenen Dienstkategorie. Verpflegungszeit nach Verpflegungsdatum wie in der bestehenden Statistik; Eventkosten separat vom Donnerstagsbudget.
+- Eigene Schnellaktionen (maximal 8), Seitenfavoriten und auswählbare, sortierbare Startseitenmodule pro Profil.
+- Zwei frei belegbare Hauptnavigationsplätze; Start und Menü bleiben fest. Ausgeblendete Ziele werden vorübergehend durch erreichbare Ziele ersetzt; iPad-Direktzugriff passt sich an.
+- Profile werden in der vorhandenen lokalen Einstellungstabelle des jeweiligen Kontos gespeichert und von der regulären JSON-Sicherung erfasst. Datenbankschema, Konten, alte Standard-Einstellungen und fachliche Datensätze bleiben unverändert.
+- Bestehendes Design und Theme-Farben erhalten. Keine Cloud, keine Synchronisierung, keine neuen externen Abhängigkeiten.
+- Alle Änderungen aus 1.10.5 bleiben enthalten. Neue Versionsnummer und Offline-Cache.
+
+Prüfung: JavaScript-Syntax aller Module, Import- und Cache-Pfade, isolierte Tests mit echten Berechnungsfunktionen für Monatswerte, Verpflegungszeit, Altbestand, Budget, eigene Kategorien, HTML-Ausgabe und Escaping, Profil-Navigation, ausgeblendete Fachbereiche und Standard-Fallback. Vollständiger Browser-/iPhone-PWA-Test durch Testumgebung blockiert. Profilspeicherung in IndexedDB und Bedienung am realen Gerät noch nicht end-to-end geprüft.
+
+--- Vorherige Version ---
+
 FF-Tracker 1.10.5 – 15.12.2026
 
 - Mehrere Arbeitszeitabschnitte je Donnerstagsdienst- oder Eventverpflegung, optional mit abweichendem Datum, Einzeldauer und Gesamtzeit.
