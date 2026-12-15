@@ -1,3 +1,19 @@
+FF-Tracker 1.11.1 – 15.12.2026
+
+TUTORIAL & ERINNERUNGEN
+- Tutorial von drei auf sieben Schritte erweitert: Monatsübersicht, Arbeitsbereiche & Profile, Kacheln/Navigation, Erfassung, Fachbereiche und Verpflegungszeiten, Statistiken/PDF, Sicherung und Erinnerungen. Neue Nutzer erhalten die Einführung; bestehende Nutzer können sie unter Menü > Daten & System erneut ansehen.
+- Standard-Backup-Erinnerung am letzten Kalendertag jedes Monats statt nach 30 Tagen. Andere bereits gewählte Intervalle oder deaktivierte Erinnerungen bleiben erhalten; alle Optionen weiterhin auswählbar.
+- Jahresabschluss-Erinnerung ab 31. Dezember. Direkter Einstieg in PDF-Berichte mit passendem Jahr und Jahreszeitraum; manuelle Bestätigung „Erledigt“ speichert das abgeschlossene Jahr, damit der Hinweis erst beim nächsten Jahresabschluss wieder erscheint.
+- Nicht erledigte Hinweise werden beim nächsten Öffnen nachgeholt; bei mehreren verpassten Abschlüssen wird der jüngste angezeigt. „Morgen erinnern“ verschiebt bis zum nächsten lokalen Kalendertag. Kalendererinnerungen beginnen mit diesem Release (keine rückwirkenden Hinweise für frühere Abschlüsse).
+- Backup-Erinnerung endet nach geprüftem und gestartetem JSON-Download. Nutzer muss die Datei tatsächlich außerhalb der App speichern; keine automatische Sicherung.
+- Erinnerungen gelten kontoweit über alle Profile hinweg und werden auf allen App-Seiten angezeigt. Das alte optionale Profilmodul Sicherungshinweise entfällt zugunsten der zentralen Einstellungen. Aktualisierung bei App-Rückkehr und im Vordergrund ohne Neuaufbau des Formulars.
+- Einstellungen > Datensicherung & Import > Erinnerungen · Monats- & Jahresabschluss. Keine Push-Mitteilungen bei geschlossener App, keine Cloud, kein neues Datenbankschema. Neue Einstellungen werden in vorhandener lokaler Einstellungstabelle gespeichert. Bestehende Tutorials werden nicht zwangsweise erneut geöffnet.
+- Versionierte App-Dateien und Offline-Cache aktualisiert. README leer, Design und fachliche Funktionen unverändert.
+
+Prüfung: Syntax aller JS-Module, Import- und Cache-Pfade, isolierte Datumslogik in zwei Zeitzonen, Integration von Hinweisen, Navigation, Bestätigung und Aufschub mit simulierten Einstellungen. Browsernavigation in der Testumgebung durch ERR_BLOCKED_BY_ADMINISTRATOR blockiert; echter Browser-, IndexedDB- und iPhone-Test offen.
+
+--- Vorherige Version ---
+
 FF-Tracker 1.11.0 – 15.12.2026
 
 PERSONALISIERUNG
