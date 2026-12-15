@@ -1,0 +1,13 @@
+FF-Tracker 1.10.5 – 15.12.2026
+
+- Mehrere Arbeitszeitabschnitte je Donnerstagsdienst- oder Eventverpflegung, optional mit abweichendem Datum, Einzeldauer und Gesamtzeit.
+- Zeitabschnitte hinzufügen, entfernen und bearbeiten; Mitternachtswechsel; ältere Einzelzeiten bleiben lesbar.
+- Verpflegungsstatistik, Zeitnachweis, Detailansicht, PDF-Bericht und CSV berücksichtigen die Gesamtzeit und Zeitabschnitte; Zeitstatistik weiterhin nach Verpflegungsdatum, keine Übernahme in allgemeine Dienststunden oder Vergütung.
+- Dropdowns für Fleisch-/Veggie-Anmeldungen und Küchendienst; zusätzliche Auswahlwerte bei größeren Anmeldezahlen.
+- Dienststunden-Kennzahl ohne Zusatz „inkl. Lehrgänge“; Berechnung unverändert.
+- Säulendiagramme: gemeinsame Grundlinie, proportionale Höhe, volle Wertebeschriftung und horizontal scrollbar bei vielen Kategorien; lesbarere Beschriftungen; Statusleistenabdeckung am Sticky Header.
+- Lokale Entwürfe berücksichtigen mehrere Zeitabschnitte.
+- Versionsnummer und Offline-Cache aktualisiert. Konten, IndexedDB-Schema und interne Datenbanknamen unverändert.
+- Keine Umsetzung des vorgeschlagenen Fachbereichs-Dashboards in dieser Version.
+
+Prüfung: JavaScript-Syntax aller Module, Import- und Cache-Pfade, isolierte Funktionstests für alte/neue Zeitdaten, Berechnung, Validierung, Budget, CSV/PDF-Berichtsdaten und Dropdown-Optionen bestanden. Vollständiger Browser-/iPhone-PWA-Test in der aktuellen Umgebung nicht möglich.
