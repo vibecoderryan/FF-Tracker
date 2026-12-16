@@ -1,3 +1,12 @@
+FF-Tracker 1.11.5 – 16.12.2026
+- Startseite: fest eingebaute Einstellungsbuttons für Schnellaktionen, Kalender und Symbole sowie Anpassen entfernt; Kalenderlegende auf der Startseite ohne Symbolbearbeitung. Temporäre Filter und normale Schnellaktionen bleiben.
+- Arbeitsbereiche & Profile: zentrale, kompakte Verwaltung mit drei Einstiegen (allgemein, selbst zusammenstellen, Fachbereich), gruppierter Auswahl und nur ausgewählten Elementen in der Sortierliste. Weitere Optionen und Profilverwaltung getrennt einklappbar.
+- Verständliche Bezeichnungen, Erklärung der Kacheln, volle Breite, Hinzufügen/Entfernen und Reihenfolge, Live-Vorschau der Navigationsleiste mit passenden lokalen SVG-Symbolen. Persönliche Erstattungen als Navigationsziel.
+- Quartals-Einsatzzahl auch in eigenen Profilen; gemeinsamer Schalter bleibt erhalten.
+- Tutorial-Hinweise und Zielselektoren an neue Oberfläche angepasst; freigegebene Kapiteltexte unverändert.
+- Bestehende Profil-IDs, gespeicherte Einstellungen, Datenbankstruktur, App-Icon und Designs bleiben erhalten.
+- Isolierter Chromium-Test mit In-Memory-Daten: Profilwechsel, Bearbeiten/Speichern, eigene Kategorie, Navigationssymbole, Startseiten und 25 Tutorialstationen erfolgreich. Reales iPhone/IndexedDB und Service Worker nicht end-to-end getestet.
+
 FF-Tracker 1.11.4 – 16.12.2026 (freigegeben)
 - Tutorialtexte nach Vorgabe; sieben Themen mit geführten Zwischenansichten.
 - Reale App-Ansichten, markierte Bedienelemente, automatische Navigation, reine Vorschau ohne Datenänderungen.
