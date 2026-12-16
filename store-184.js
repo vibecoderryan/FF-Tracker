@@ -1,7 +1,8 @@
 // Versioniertes, erweiterbares Datenschema. Einsätze speichern bewusst keine Zeitstempel.
+import {validateReimbursement,reimbursementConflict} from './reimbursements-1113.js';
 import {databaseName} from './workspace-183.js';
-const VERSION=11;
-export const tables=['incidents','duties','templates','todos','procurement','payouts','keywords','dutyCategories','courses','qualifications','clothing','meals','preferences','awards','competitions','judging','incidentRoles','vehicles','publicPosts','publicIdeas','publicTemplates','publicPlatforms','publicEvents','customKinds','manualEvents','yearGoals','jfTraining','trash'];
+const VERSION=12;
+export const tables=['incidents','duties','templates','todos','procurement','payouts','keywords','dutyCategories','courses','qualifications','clothing','meals','mealReimbursements','preferences','awards','competitions','judging','incidentRoles','vehicles','publicPosts','publicIdeas','publicTemplates','publicPlatforms','publicEvents','customKinds','manualEvents','yearGoals','jfTraining','trash'];
 let dbPromise;
 function db(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(databaseName(),VERSION);req.onupgradeneeded=(event)=>{for(const t of tables)if(!req.result.objectStoreNames.contains(t))req.result.createObjectStore(t,{keyPath:'id'});if(!req.transaction.objectStoreNames.contains('incidentRoles'))throw Error('Positionsspeicher fehlt');if(event.oldVersion<9){const r=req.transaction.objectStore('incidentRoles');const presets=['Angriffstruppführer','Angriffstruppmann','Wassertruppführer','Wassertruppmann','Schlauchtruppführer','Schlauchtruppmann','Maschinist','Melder','Gruppenführer','Staffelführer','Truppführer','Sonstige Funktion'];presets.forEach((name,i)=>r.put({id:'preset-position-'+i,name,sort:i}));}};req.onblocked=()=>{dbPromise=null;reject(Error('Datenbank-Update blockiert. Bitte alle anderen EINSATZ.LOG-Fenster schließen und neu laden.'))};req.onsuccess=()=>{req.result.onversionchange=()=>{req.result.close();dbPromise=null};resolve(req.result)};req.onerror=()=>{dbPromise=null;reject(req.error)}});return dbPromise}
 export async function all(table){const d=await db();return new Promise((ok,no)=>{const r=d.transaction(table,'readonly').objectStore(table).getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
@@ -19,6 +20,7 @@ export function validateBackup(data){
  for(const [name,values] of Object.entries(data.collections)){
   if(!tables.includes(name))continue;
   if(!Array.isArray(values)||values.length>100000||values.some(x=>!x||typeof x!=='object'||Array.isArray(x)||typeof x.id!=='string'||!x.id))throw Error('Ungültige Einträge in '+name);
+  if(name==='mealReimbursements')values.forEach(validateReimbursement);
   if(new Set(values.map(x=>x.id)).size!==values.length)throw Error('Doppelte Datensatz-ID in '+name+'. Bitte die Sicherung prüfen.');
  }
  return true;
@@ -101,3 +103,6 @@ export async function changeClothing(updates=[],additions=[]){
 
 // Only preference records, no new stores or database upgrade. Preserve unknown fields.
 export async function saveOnboarding183(owner,flags,patches=[]){const d=await db();return new Promise((ok,no)=>{const tx=d.transaction('preferences','readwrite'),s=tx.objectStore('preferences'),r=s.getAll();r.onsuccess=()=>{const byId=new Map(r.result.map(x=>[x.id,x]));const prev=byId.get('v183-onboarding');const marker=prev?.owner===owner?prev:{id:'v183-onboarding',owner};if(flags.setupDone&&!marker.setupDone)for(const patch of patches)s.put({...byId.get(patch.id),...patch});s.put({...marker,...flags,id:'v183-onboarding',owner})};tx.oncomplete=()=>ok();tx.onabort=()=>no(tx.error||Error('Einrichtung nicht gespeichert'));tx.onerror=()=>no(tx.error||Error('Einrichtung nicht gespeichert'))})}
+
+// Transactional uniqueness: a meal may only belong to one active receipt batch.
+export async function saveReimbursement1113(record){validateReimbursement(record);const d=await db();return new Promise((ok,no)=>{const tx=d.transaction(['mealReimbursements','meals'],'readwrite'),s=tx.objectStore('mealReimbursements');let failure;const r=s.getAll(),m=tx.objectStore('meals').getAll();let ready=0;const check=()=>{if(++ready!==2)return;try{const old=r.result.find(x=>x.id===record.id);if(reimbursementConflict(r.result,record))throw Error('Eine Verpflegung ist bereits einer anderen Erstattung zugeordnet.');for(const receipt of record.receipts){if(!old?.receipts.some(x=>x.id===receipt.id)){const src=m.result.find(x=>x.id===receipt.id);if(!src||Number(src.costCents||0)!==receipt.costCents)throw Error('Verpflegung wurde geändert. Bitte neu laden.');}}s.put(record);}catch(err){failure=err;tx.abort();}};r.onsuccess=check;m.onsuccess=check;tx.oncomplete=ok;tx.onabort=()=>no(failure||tx.error||Error('Erstattung nicht gespeichert.'));tx.onerror=()=>{};});}
