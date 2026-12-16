@@ -1,3 +1,10 @@
+FF-Tracker 1.11.8 – 16.12.2026
+- Einheitliche Bildschirmdiagramme: horizontale Balken mit vollständigen Beschriftungen, Säulen mit einheitlicher Grundlinie und horizontalem Scrollen, Ringdiagramme mit Legende und Prozentanteilen, Linien mit Raster und abrufbaren Werten, lesbare Tabellen.
+- Dienstzeiten nach Kategorie und Bezeichnung als Balkendiagramme; kompakte Ranglisten mit vollständiger optionaler Liste. Fahrzeug-/Positionskombination wieder abrufbar.
+- Monatsverläufe für Einsätze und Dienststunden über den ausgewählten Zeitraum; bei mehr als 24 Monaten Tabellenansicht. Doppelte Statistik-Kacheln entfernt; Jahresrückblick, Zeitraumvergleich und Jahresansichten wieder verfügbar.
+- Diagramme nutzen den aktiven Designakzent und berücksichtigen die Animationseinstellung bzw. reduzierte Bewegung. Keine Änderungen an Berechnungen, gespeicherten Daten, Datenbankschema, PDF-Berichten, App-Icon oder Profilen. Versionsdateien und Offline-Cache aktualisiert.
+- Isolierter Chromium-Test mit Testdaten: fünf Diagrammtypen, vollständige Rangliste, lange Bezeichnungen und fünf Designs bei 320 px. Kein vollständiger iPhone-/IndexedDB-/Service-Worker-End-to-End-Test.
+
 FF-Tracker 1.11.7 – 16.12.2026
 - Statistikbereich grundlegend überarbeitet: zentrale Bereichswahl, klarere Umschaltung zwischen Übersicht, Einsatzen, Diensten, Vergütung, Erfolgen und Fachbereichsstatistiken.
 - Fachbereichsstatistiken aus der unübersichtlichen Tastenleiste herausgelöst und in eine eigene Auswahl verschoben.
