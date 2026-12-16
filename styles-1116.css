@@ -799,3 +799,22 @@ html[data-design] .nav-shell182{isolation:isolate}
 @keyframes ff-chart-x116{from{transform:scaleX(.75)}to{transform:scaleX(1)}}
 :root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 1.11.7: clearer statistics hub with grouped switching and always-visible core panels. */
+.stats-switch117{display:grid;gap:10px;margin:14px 0}
+.stats-switch-head117{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.stats-switch-head117 h2{margin:2px 0 0;font-size:clamp(1.1rem,4.6vw,1.5rem)}
+.stats-core117{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stats-core117 .btn{margin:0;min-height:46px;white-space:normal;overflow-wrap:anywhere}
+.stats-field117{margin:0;display:grid;gap:6px}
+.stats-field117 select{margin-bottom:0}
+.stats-panel117{margin:0}
+.stats-panel117 h2{margin:0;font-size:clamp(1rem,4vw,1.18rem)}
+.stats-panel-head117{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.stats-panel-head117 small{color:var(--muted);font-size:12px;line-height:1.35;text-align:right}
+.stats-panel-body117{display:grid;gap:10px}
+.stats-table117>div{padding:9px 0}
+.stats-activity117 .spaced{padding:8px 0;border-bottom:1px solid var(--line,#444)}
+.stats-activity117 .spaced:last-child{border-bottom:0}
+.stats-two117{display:grid;gap:10px}
+@media(min-width:720px){.stats-core117{grid-template-columns:repeat(4,minmax(0,1fr))}.stats-two117{grid-template-columns:repeat(2,minmax(0,1fr))}}
