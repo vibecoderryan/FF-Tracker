@@ -1,3 +1,8 @@
+FF-Tracker 1.11.4 – 16.12.2026 (freigegeben)
+- Tutorialtexte nach Vorgabe; sieben Themen mit geführten Zwischenansichten.
+- Reale App-Ansichten, markierte Bedienelemente, automatische Navigation, reine Vorschau ohne Datenänderungen.
+- Bestehender Tutorialstatus, lokale Konten, Datenbankschema und App-Icon unverändert.
+
 FF-Tracker 1.11.3 – 16.12.2026
 
 DIENSTVERPFLEGUNG / PERSÖNLICHE ERSTATTUNGEN
