@@ -1,3 +1,11 @@
+FF-Tracker 1.11.9 – 18.12.2026
+- Zentrale PDF-Layoutlogik: gleichbleibende Seitenränder und Spaltenpositionen auch auf Fortsetzungsseiten. Standardrand symmetrisch; bei aktiviertem Abheftungsrand beide Seiten gleichmäßig verbreitert.
+- Tabellenbreiten orientieren sich an tatsächlichen Inhalten. Daten, Beträge, Mengen und Zeiten möglichst einzeilig, mehr Platz für lange Bezeichnungen; Wortumbrüche bevorzugt an Leerzeichen und vorhandenen Bindestrichen. Abschnittsüberschriften, Tabellenkopf, Zeilenhöhen und Seitenumbrüche abgestimmt; keine Datenkürzung.
+- Zeitnachweis: kurze Spaltentitel, jeder Arbeitszeitabschnitt in einer eigenen Zeile, Gesamtdauer separat ausgerichtet.
+- Sichtbare Bezeichnung „Donnerstagsdienstverpflegung“ durch „Dienstverpflegung“ ersetzt (auch Statistiken, Formulare, Berichte, CSV und Profilkacheln). „Eventverpflegung“ bleibt getrennt; interne thursday-Kennung, Betragsberechnung, Kassenzettel und Datenbankschema unverändert.
+- PDF-Berichtskonfiguration in Bericht & Zeitraum, Berichtsinhalt und PDF-Layout gegliedert; gruppierte Berichtsarten, Vorschau/Erstellen nebeneinander, Detailoptionen bei Bedarf. Vorschau mit PDF zuerst und optionaler Inhaltsübersicht. Fachbereichsexporte mit direkt sichtbaren CSV-/PDF-Schaltflächen.
+- Prüfung: 24 tatsächlich generierte PDFs in allen drei Druckprofilen mit/ohne Abheftungsrand, einschließlich 35 Beispielverpflegungen, mehrseitigen Berichten, langen Einträgen und mehreren Arbeitszeiten. Text- und Grafikgrenzen geprüft; Beispielseiten visuell kontrolliert. 14 Berichts-Konfigurationen als HTML gerendert und Export-Elemente geprüft; JS-Syntax, Imports und Offline-Cache überprüft. Kein echter Gerätetest oder vollständiger Browser-/IndexedDB-/Service-Worker-End-to-End-Test in dieser Umgebung.
+
 FF-Tracker 1.11.8 – 16.12.2026
 - Einheitliche Bildschirmdiagramme: horizontale Balken mit vollständigen Beschriftungen, Säulen mit einheitlicher Grundlinie und horizontalem Scrollen, Ringdiagramme mit Legende und Prozentanteilen, Linien mit Raster und abrufbaren Werten, lesbare Tabellen.
 - Dienstzeiten nach Kategorie und Bezeichnung als Balkendiagramme; kompakte Ranglisten mit vollständiger optionaler Liste. Fahrzeug-/Positionskombination wieder abrufbar.

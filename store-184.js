@@ -1,5 +1,5 @@
 // Versioniertes, erweiterbares Datenschema. Einsätze speichern bewusst keine Zeitstempel.
-import {validateReimbursement,reimbursementConflict} from './reimbursements-1118.js';
+import {validateReimbursement,reimbursementConflict} from './reimbursements-1119.js';
 import {databaseName} from './workspace-183.js';
 const VERSION=12;
 export const tables=['incidents','duties','templates','todos','procurement','payouts','keywords','dutyCategories','courses','qualifications','clothing','meals','mealReimbursements','preferences','awards','competitions','judging','incidentRoles','vehicles','publicPosts','publicIdeas','publicTemplates','publicPlatforms','publicEvents','customKinds','manualEvents','yearGoals','jfTraining','trash'];
