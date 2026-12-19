@@ -1,3 +1,12 @@
+FF-Tracker 1.12.0 – 19.12.2026
+- Neuer Statistikbereich „Zusammenhänge“, mit drei Ansichten: Einsätze, Dienste und Jahresvergleich. Bestehende Statistiken bleiben unverändert.
+- Einsatzmatrizen: Fahrzeug × Position, Stichwort × Fahrzeug, Stichwort × Position, Jahreszeit × Stichwort, Monat × Stichwort. Antippbare Zahlen öffnen die zugehörigen Einträge, Seitensteuerung für viele Zeilen/Spalten.
+- Einsatzrhythmus: Ø und längster Abstand zwischen dokumentierten Einsatztagen, Mehrfacheinsatztage, Einsätze/aktivem Einsatztag und Vielfalt der Stichwörter/Fahrzeuge/Positionen.
+- Dienststruktur: Zeitanteil und Anzahl der Dienste pro Kategorie im direkten Vergleich, Ø Dauer, Wochentagsverteilung der dokumentierten Zeiten (auch über Mitternacht), Tage mit mehreren Kategorien. Zusätzliche Lehrgangsstunden nach alter Anrechnungslogik, Verpflegungszeiten nicht pauschal hinzuaddiert; keine Schätzung von Einsatzzeiten oder Überschneidungen.
+- Jahresvergleich: kumulierte Einsätze oder Dienstzeit zweier frei wählbarer Jahre, absolute/relative Veränderung, Monatsdetails und Einsatzstichwort-Veränderungen. Bei laufendem Jahr gleicher Kalenderstichtag (Schaltjahr berücksichtigt), keine Hochrechnung; bei Null-Ausgangswert kein Prozentwert.
+- Auswertungen vollständig lokal; Datenbankschema, Profil- und PDF-Einstellungen, Berichtslogik und bestehende Datensätze unverändert. Kein Eingriff in App-Icon, Tutorial oder Datensicherung.
+- Prüfung: reine Berechnungen und HTML-Ausgabe mit Testdaten geprüft (Mehrfacheinsatztage, Matrix-Paginierung, Dienst über Mitternacht, Lehrgangsanrechnung, leere Daten, Jahresstichtag, Schaltjahr, Null-Ausgangswerte). JavaScript-Syntax und Offline-Cache-Assetpfade geprüft. Kein vollständiger Browser-/iPhone-/IndexedDB-End-to-End-Test in dieser Umgebung.
+
 FF-Tracker 1.11.9 – 18.12.2026
 - Zentrale PDF-Layoutlogik: gleichbleibende Seitenränder und Spaltenpositionen auch auf Fortsetzungsseiten. Standardrand symmetrisch; bei aktiviertem Abheftungsrand beide Seiten gleichmäßig verbreitert.
 - Tabellenbreiten orientieren sich an tatsächlichen Inhalten. Daten, Beträge, Mengen und Zeiten möglichst einzeilig, mehr Platz für lange Bezeichnungen; Wortumbrüche bevorzugt an Leerzeichen und vorhandenen Bindestrichen. Abschnittsüberschriften, Tabellenkopf, Zeilenhöhen und Seitenumbrüche abgestimmt; keine Datenkürzung.
