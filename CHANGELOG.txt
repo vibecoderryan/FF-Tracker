@@ -1,3 +1,22 @@
+FF-Tracker 1.12.3 – 20.12.2026
+- Eigene Arbeitsbereichsprofile: Statistik-Startbereich automatisch aus dem Fachbereich bzw. der Dienstkategorie ableiten oder ausdrücklich auswählen; kompakte Schwerpunkt-Übersicht oder vollständige allgemeine Übersicht.
+- Bis zu vier Statistikfavoriten je Profil in einem übersichtlichen Schnellzugriff. Alle Statistikbereiche bleiben über eine gemeinsame Auswahl erreichbar. Vollständige allgemeine Übersicht bleibt auch im kompakten Modus aufklappbar.
+- Konfiguration ausschließlich unter Einstellungen → Statistikmodule (Verknüpfung auch unter Arbeitsbereiche & Profile). Kein neuer Knopf auf der Startseite. Standardprofil behält die bisherige Navigation und globalen Favoriten.
+- Nur zusätzliche lokale Darstellungspräferenz in vorhandener preferences-Tabelle; keine Änderung von Datenbankschema, IDs, PDF-Layout, Tutorial, Geschäftslogik, Backup, Authentifizierung, App-Icon, Farben/Designs oder Animationseinstellung.
+- Profilisolierung, automatische Schwerpunkte, ausgeblendete Fachbereiche, Null-/Leerwerte, Navigation, HTML-Tests sowie reale App-Renderfunktionen mit Testdaten (simuliertes DOM; Start-I/O übersprungen) geprüft. Berechnungs-/HTML-Regressionsprüfungen 1.12.0–1.12.2, JS-Syntax, Asset- und ZIP-Prüfung. Chromium-Binary fehlt, daher kein visueller 320-/390-px- oder vollständiger IndexedDB-/iPhone-Test.
+
+FF-Tracker 1.12.2 – 20.12.2026
+- Neuer Bereich „Erkenntnisse“ in Statistiken, rein lokal und regelbasiert. Verständliche Aussagen über größere Veränderungen bei Einsatzstichwörtern, Fahrzeug × Position, Dienstkategorien und dokumentierter Dienstzeit, Kosten pro Portion, Veggie-Anteil und Bar-Saldo der Dienstverpflegung. Eventverpflegung separat ohne Saldo.
+- Jahresvergleich mit gleichem Kalenderstichtag (Schaltjahr berücksichtigt). Monat, Quartal und freie Zeiträume gegen direkt vorhergehenden gleich langen Zeitraum, laufender Zeitraum auf heute begrenzt; Gesamtbestand-Modus vergleicht 90 mit 90 Tagen.
+- Mindestanzahlen und Mindestveränderungen je Regel, keine relative Veränderung bei Null-Basis, keine geschätzten Daten oder Signifikanz-/Ursachenbehauptungen. Aufklappbare Erkenntnis zeigt Regel, Zeitraum und zugehörige Einträge (bis 30 je Zeitraum; vollständige Daten weiterhin in den normalen Auswertungen).
+- Keine Cloud, keine Veränderung an bestehenden Daten und Berechnungen. Berechnungs-/HTML-Tests einschließlich Null-Basis, Schaltjahr, fehlender Kosten, Zeiträume und Sichtbarkeit; 1.12.1- und 1.12.0-Regressionsprüfungen, Syntax, Asset- und ZIP-Prüfung. Chromium-Binary fehlt, kein visueller 320-/390-px- oder vollständiger IndexedDB-/iPhone-Test.
+
+FF-Tracker 1.12.1 – 20.12.2026
+- Dienstverpflegung: Portionen im Zusammenhang mit Kosten je Portion und Saldo, Kostendeckung je Verpflegung (tatsächliche Kosten / 4 € je zahlender Portion, aufgerundet), Erfolgsquote inklusive ausgeglichener Essen, Monatsbilanz und Veggie-Anteil; Arbeitszeit × Portionen ausschließlich bei erfasster Dauer.
+- Eventverpflegung separat ohne Saldo, Bar-Einnahmen oder Kostendeckung. Fehlende Kosten werden in neuen Analysen nicht als Null angenommen; bei Null Portionen kein Durchschnitt.
+- Persönliche Erstattungen als eigene Statistikansicht: tatsächlich erhaltenes Geld und abgeschlossener Saldo nach Auszahlungsdatum, abgegebene Belege / aktuell offene Abrechnungen nach Abgabedatum, nicht zugeordnete Belege nach Verpflegungsdatum, Wartezeiten nur bei dokumentierter Abgabe/Auszahlung, Monatsverlauf. Mehrfachzuordnungen und ungültige Abrechnungen ausgeschlossen. Keine Änderungen an Barbudget, Dienstvergütung oder Daten.
+- JavaScript-Syntax, Asset-/Importpfade, ZIP und Berechnung/HTML anhand Testdaten geprüft. Chromium-Binary in dieser Umgebung fehlt; kein visueller 320-/390-px- oder vollständiger IndexedDB-/iPhone-Test.
+ 
 FF-Tracker 1.12.0 – 19.12.2026
 - Neuer Statistikbereich „Zusammenhänge“, mit drei Ansichten: Einsätze, Dienste und Jahresvergleich. Bestehende Statistiken bleiben unverändert.
 - Einsatzmatrizen: Fahrzeug × Position, Stichwort × Fahrzeug, Stichwort × Position, Jahreszeit × Stichwort, Monat × Stichwort. Antippbare Zahlen öffnen die zugehörigen Einträge, Seitensteuerung für viele Zeilen/Spalten.
