@@ -1,0 +1,14 @@
+import {insightPeriods1122,generateInsights1122} from './insights-1129.js';
+export function createInsights1122({esc,dateDE,statsPanel117,today,vehicleName,roleName,categoryName,mealMinutes,minutesOf,departmentVisible}){
+ const periodText=p=>dateDE(p.start)+' – '+dateDE(p.end)+' ('+p.days+' Tage)';
+ const actionFor=d=>d==='Einsätze'||d==='Fahrzeug & Position'?'editIncident':d==='Dienste'?'editDuty':'editMeal';
+ const list=(items,domain)=>{const ordered=[...items].sort((a,b)=>b.date.localeCompare(a.date));return ordered.length?'<div class="insight-list1122">'+ordered.slice(0,30).map(r=>'<button type="button" class="btn alt insight-record1122" data-action="detail191" data-id="'+esc(actionFor(domain)+':'+r.id)+'"><span>'+esc(dateDE(r.date))+'</span><strong>'+esc(r.keyword||r.dish||r.title||r.name||categoryName(r.categoryId)||'Eintrag')+'</strong></button>').join('')+(ordered.length>30?'<p class="note">30 von '+ordered.length+' Einträgen angezeigt. Alle Einträge sind in den jeweiligen Auswertungen erreichbar.</p>':'')+'</div>':'<p class="note">Keine passenden Einträge.</p>'};
+ const get=(options,data)=>{const periods=insightPeriods1122(options,today());return {periods,items:generateInsights1122({periods,incidents:data.incidents,duties:data.duties,meals:data.meals,vehicleName,roleName,categoryName,minutesOf:mealMinutes,dutyMinutesOf:minutesOf,visible:departmentVisible})}};
+ function render(options,data){
+  const {periods,items}=get(options,data);
+  if(!periods)return '<p class="empty">Bitte einen gültigen Zeitraum bis heute wählen.</p>';
+  const labels='<div class="insight-period1122"><div><small>Ausgewählter Zeitraum</small><strong>'+esc(periodText(periods.current))+'</strong></div><div><small>Vergleichszeitraum</small><strong>'+esc(periodText(periods.previous))+'</strong></div></div><p class="note">'+esc(periods.method)+'. Nur dokumentierte Daten; keine Hochrechnung oder Ursachenbehauptung.</p>';
+  return statsPanel117('Zeitraumvergleich',labels)+ (items.length?items.map((x,i)=>'<details class="panel insight-card1122" data-keep174="insight1122-'+i+'"><summary><div><small>'+esc(x.domain)+'</small><strong>'+esc(x.statement)+'</strong><span>Berechnung & Einträge</span></div></summary><p class="note">'+esc(x.explanation)+'</p><h3>Ausgewählter Zeitraum · '+x.a.length+' Einträge</h3>'+list(x.a,x.domain)+'<h3>Vergleichszeitraum · '+x.b.length+' Einträge</h3>'+list(x.b,x.domain)+'</details>').join(''):'<p class="empty">Keine ausreichend belegten, größeren Veränderungen in diesem Zeitraum. Kleinere Veränderungen bleiben in den normalen Auswertungen sichtbar.</p>')+'<p class="note">Regelbasiert und vollständig lokal. Auswahl nach Mindestanzahl und Mindestveränderung, nicht nach statistischer Signifikanz. Fehlende Einträge können Vergleiche verzerren.</p>';
+ }
+ return {get,render};
+}
