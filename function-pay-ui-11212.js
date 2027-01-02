@@ -1,4 +1,4 @@
-import {intervals125,overview125} from './function-pay-11211.js';
+import {intervals125,overview125} from './function-pay-11212.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n/100);
 const amount=n=>n==null?'':(n/100).toFixed(2).replace('.',',');

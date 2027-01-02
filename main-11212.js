@@ -1,28 +1,28 @@
-import {rolePrefix125,paymentPrefix125,records125,cleanPayment125,editRole125,dueDates125,overview125} from './function-pay-11211.js';
-import {rolePayHTML125} from './function-pay-ui-11211.js';
-import {normalizeStatsProfile1123,saveStatsProfile1123,createStatsSession1123} from './stats-profiles-11211.js';
-import {createStatsProfileUI1123} from './stats-profiles-ui-11211.js';
-import {createInsights1122} from './insights-ui-11211.js';
-import {createMealAnalysis1121} from './meal-analysis-ui-11211.js';
-import {createAnalysis1120} from './analysis-ui-11211.js';
-import {receiptCost,personalBalance,reimbursementSummary,buildReimbursement,reimbursementConflict} from './reimbursements-11211.js';
-import {backupMode1111,backupModes1111,nextDay1111,reminderState1111} from './reminders-11211.js';
-import {applyTheme187} from './theme-11211.js';
-import {activityScale187,activityMonths187} from './activity-11211.js';
-import {monthSummary,compareSummary,checkRecords,accountExport,visibleKinds} from './quality-11211.js';
-import {accountPolicy181} from './local-accounts-11211.js';
-import {metrics185,readWidget,writeWidget,clearWidget,widgetHTML,validMetrics} from './widgets-11211.js';
-import {COURSE_CATEGORY,courseMinutes,courseDays,courseVisible,dutyFitsCourse,courseCredits,courseRows,paymentsOf,paymentTotal,payoutStatus,paymentStateLabel} from './records-11211.js';
-import {currentWorkspace} from './workspace-11211.js';
-import {calendarIcons,iconGroups,defaultCalendarIcon,validCalendarIcon,resolveCalendarIcon,iconLabel,iconSvg,iconInk,findCalendarIcons} from './calendar-icons-11211.js';
-import {PARTIAL_FORMAT,groups129,selectedBackup129,backupSize129,backupYears129,formatSize129} from './backup-tools-11211.js';
-import {tables,all,put,remove,uid,backup,restore,mergeBackup,previewBackup,validateBackup,changeClothing,recover,saveReimbursement1113} from './store-11211.js';
-import {makeReport as generatePdf188} from './pdf-11211.js';
-import {getRates,incidentCents,dutyCents,dutyCompensation,newDutyPay,parseEuros,eurosText,newIncidentPay,incidentTariffLabel} from './compensation-11211.js';
-import {today,quarter,money,dateDE,duration,hours,incidentStats,avgPerWeek,csv} from './logic-11211.js';
-import {validDay,cleanJudging,judgingTotals} from './judging-11211.js';
-import {crewTypes,isStandby,incidentVehicleLabel,cleanAsue,asueDescription,asueTotals} from './asue-11211.js';
-import {parseDateUTC,dayOffset,inferredDutyEndDate,dutyMinutes,dutyOverlapsDate,weekdayCounts,weeklyCounts} from './date-utils-11211.js';
+import {rolePrefix125,paymentPrefix125,records125,cleanPayment125,editRole125,dueDates125,overview125} from './function-pay-11212.js';
+import {rolePayHTML125} from './function-pay-ui-11212.js';
+import {normalizeStatsProfile1123,saveStatsProfile1123,createStatsSession1123} from './stats-profiles-11212.js';
+import {createStatsProfileUI1123} from './stats-profiles-ui-11212.js';
+import {createInsights1122} from './insights-ui-11212.js';
+import {createMealAnalysis1121} from './meal-analysis-ui-11212.js';
+import {createAnalysis1120} from './analysis-ui-11212.js';
+import {receiptCost,personalBalance,reimbursementSummary,buildReimbursement,reimbursementConflict} from './reimbursements-11212.js';
+import {backupMode1111,backupModes1111,nextDay1111,reminderState1111} from './reminders-11212.js';
+import {applyTheme187} from './theme-11212.js';
+import {activityScale187,activityMonths187} from './activity-11212.js';
+import {monthSummary,compareSummary,checkRecords,accountExport,visibleKinds} from './quality-11212.js';
+import {accountPolicy181} from './local-accounts-11212.js';
+import {metrics185,readWidget,writeWidget,clearWidget,widgetHTML,validMetrics} from './widgets-11212.js';
+import {COURSE_CATEGORY,courseMinutes,courseDays,courseVisible,dutyFitsCourse,courseCredits,courseRows,paymentsOf,paymentTotal,payoutStatus,paymentStateLabel} from './records-11212.js';
+import {currentWorkspace} from './workspace-11212.js';
+import {calendarIcons,iconGroups,defaultCalendarIcon,validCalendarIcon,resolveCalendarIcon,iconLabel,iconSvg,iconInk,findCalendarIcons} from './calendar-icons-11212.js';
+import {PARTIAL_FORMAT,groups129,selectedBackup129,backupSize129,backupYears129} from './backup-tools-11212.js';
+import {tables,all,put,remove,uid,backup,restore,mergeBackup,previewBackup,validateBackup,changeClothing,recover,saveReimbursement1113} from './store-11212.js';
+import {makeReport as generatePdf188} from './pdf-11212.js';
+import {getRates,incidentCents,dutyCents,dutyCompensation,newDutyPay,parseEuros,eurosText,newIncidentPay,incidentTariffLabel} from './compensation-11212.js';
+import {today,quarter,money,dateDE,duration,hours,incidentStats,avgPerWeek,csv} from './logic-11212.js';
+import {validDay,cleanJudging,judgingTotals} from './judging-11212.js';
+import {crewTypes,isStandby,incidentVehicleLabel,cleanAsue,asueDescription,asueTotals} from './asue-11212.js';
+import {parseDateUTC,dayOffset,inferredDutyEndDate,dutyMinutes,dutyOverlapsDate,weekdayCounts,weeklyCounts} from './date-utils-11212.js';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rates=()=>getRates(state.data.preferences||[]);
 const sumIncident=rows=>rows.reduce((n,x)=>n+incidentCents(x),0);
@@ -975,19 +975,36 @@ function settingsBackupSelect129(){
  return `<h1>Ausgewählte Daten sichern</h1><form id="selectBackup129"><section class="panel backup-select129"><label>Zeitraum<select name="backupYear129"><option value="all">Alle Jahre</option>${years.map(y=>`<option value="${y}">${y}</option>`).join('')}</select></label><div class="spaced"><h2>Datenbereiche</h2><button type="button" class="btn small alt" data-action="toggleBackupSelection129">Alle auswählen</button></div><div class="backup-options129">${groups129.map(([id,label])=>`<label class="backup-option129"><input type="checkbox" name="backupGroup129" value="${id}"><span>${esc(label)}</span></label>`).join('')}</div><p class="note">Notwendige verknüpfte Datensätze und Vorlagen werden mitgesichert, auch aus anderen Jahren. Zeitlose Einträge bleiben enthalten. Der Papierkorb wird bei Auswahl vollständig gesichert. Vergütung je Einsatz oder Dienst gehört zum jeweiligen Eintrag.</p><button type="button" class="btn" data-action="downloadPartial129">Auswahl sichern</button><p class="note">Nur zum Abgleichen, nicht zum Ersetzen von Daten. Die Monatserinnerung gilt weiterhin für ein vollständiges Backup.</p></section></form>`;
 }
 function settingsBackupImport129(){return `<h1>Backup importieren</h1><section class="panel"><h2>Fehlende Einträge ergänzen</h2><p class="note">Vollständige oder ausgewählte Sicherung wählen. Bestehende Einträge werden weder gelöscht noch überschrieben.</p><label>JSON-Datei<input id="import" type="file" accept="application/json,.json"></label><div id="backupPreview">${backupPreviewHTML()}</div></section>`}
-function storageCount1211(row,data){
- const kind=row.id==='incidents'?'incidents':row.id==='duties'?'duties':null;
- const fmt=n=>n.toLocaleString('de-DE');
- if(!kind)return fmt(row.count)+' '+(row.count===1?'Datensatz':'Datensätze');
- const count=Array.isArray(data[kind])?data[kind].length:0,masters=Math.max(0,row.count-count);
- const label=kind==='incidents'?(count===1?'Einsatz':'Einsätze'):(count===1?'Dienst':'Dienste');
- return fmt(count)+' '+label+' · '+fmt(masters)+' Vorlagen & Stammdaten';
+// Read-only storage overview: decimal units and clearly scoped, overlapping estimates.
+function formatStorage1212(bytes){
+ if(!Number.isFinite(bytes)||bytes<0)return 'Nicht verfügbar';
+ const fmt=(n,d)=>n.toLocaleString('de-DE',{maximumFractionDigits:d});
+ return bytes<1000?fmt(bytes,0)+' B':bytes<1000000?fmt(bytes/1000,1)+' KB':bytes<1000000000?fmt(bytes/1000000,2)+' MB':fmt(bytes/1000000000,2)+' GB';
+}
+const storageDataCount1212=(data,key)=>Array.isArray(data[key])?data[key].length:0;
+const storageNum1212=n=>n.toLocaleString('de-DE');
+function storageRow1212(row,data){
+ const incident=row.id==='incidents',duty=row.id==='duties',kind=incident?'incidents':duty?'duties':null;
+ const count=kind?storageDataCount1212(data,kind):row.count;
+ const title=kind?(incident?(count===1?'erfasster Einsatz':'erfasste Einsätze'):(count===1?'erfasster Dienst':'erfasste Dienste')):(count===1?'Datensatz':'Datensätze');
+ const extra=kind?Math.max(0,row.count-count):0;
+ const parts=incident?[['keywords','Stichwortvorlagen'],['vehicles','Fahrzeuge'],['incidentRoles','Einsatzpositionen']]:duty?[['templates','Dienstvorlagen'],['dutyCategories','Dienstkategorien']]:[];
+ return `<div class="storage-row1212"><div class="storage-row-main1212"><div><strong>${esc(row.label)}</strong><small>${storageNum1212(count)} ${title}</small>${kind?`<small>${storageNum1212(extra)} ${extra===1?'Vorlage oder Stammdatensatz':'Vorlagen und Stammdaten'}</small>`:''}</div><span class="storage-volume1212">${formatStorage1212(row.bytes)}</span></div>${kind?`<details class="storage-breakdown1212" data-keep174="storage-breakdown-${kind}"><summary>Aufschlüsselung</summary><dl>${parts.map(([key,label])=>`<div><dt>${esc(label)}</dt><dd>${storageNum1212(storageDataCount1212(data,key))}</dd></div>`).join('')}</dl></details>`:''}</div>`;
 }
 function settingsStorage129(){
  const list=backupSize129(state.data),total=list.reduce((n,x)=>n+x.bytes,0),count=list.reduce((n,x)=>n+x.count,0);
- return `<h1>Speicherverwaltung</h1><div class="panel backup-storage129"><div class="micro">GESCHÄTZTE DATENMENGE · DEIN KONTO</div><div class="metric">${formatSize129(total)}</div><p class="note">${count.toLocaleString('de-DE')} Datensätze inklusive Vorlagen und Einstellungen. Geschätzt als kompakte JSON-Daten.</p><p class="note" id="originStorage129" hidden></p><details class="storage-info1211" data-keep174="storage-info1211"><summary>Was bedeutet die Speichergröße?</summary><p class="note">1 KiB = 1.024 Byte, 1 MiB = 1.024 KiB. Die Schätzung oben gehört nur zum angemeldeten Konto. Sie ist nicht die tatsächliche Datenbankgröße. Der Browser-Speicher umfasst auch App-Dateien, Cache und ggf. weitere lokale Konten oder Apps derselben Website.</p></details></div><h2>Daten nach Bereich</h2><div class="panel storage-list129">${list.map(x=>`<div class="storage-row129"><span><strong>${esc(x.label)}</strong><small>${esc(storageCount1211(x,state.data))}</small></span><strong>${formatSize129(x.bytes)}</strong><div class="storage-track129"><span style="width:${total?100*x.bytes/total:0}%"></span></div></div>`).join('')}</div><div class="nav-links174">${navLink174('trash','Gelöschte Datensätze · automatische Bereinigung nach 30 Tagen')}</div><p class="note">Deine Historie bleibt erhalten. Alte Datensätze werden nicht wegen ihres Alters gelöscht.</p>`;
+ return `<h1>Speicherverwaltung</h1><section class="panel storage-summary1212"><div class="storage-summary-item1212"><div class="storage-heading1212">Deine Daten <span>Geschätzt</span></div><div class="metric">${formatStorage1212(total)}</div><p class="note">${storageNum1212(count)} Datensätze in deinem Konto, inklusive Vorlagen und Einstellungen.</p></div><div class="storage-summary-item1212"><div class="storage-heading1212">Browser-Speicher <span>Gesamte Website</span></div><div class="metric" id="originStorage129" role="status">Wird ermittelt …</div><p class="note">Enthält auch App-Dateien, den Offline-Cache und ggf. weitere lokale Konten oder Apps derselben Website.</p></div><details class="storage-info1211" data-keep174="storage-info1211"><summary>Wie sind die Größen zu verstehen?</summary><p class="note">1 MB = 1.000 KB. Deine Daten werden nach der Größe einer kompakten JSON-Darstellung geschätzt, nicht nach der tatsächlichen Größe der Datenbank. Beide Angaben werden nicht addiert. Die Daten anderer Geräte werden nicht mitgezählt.</p></details></section><h2>Daten nach Bereich</h2><p class="note storage-row-hint1212">Geschätzte Größe · alle Jahre · nur dein Konto</p><div class="panel storage-list1212">${list.map(x=>storageRow1212(x,state.data)).join('')}</div><div class="nav-links174">${navLink174('trash','Gelöschte Datensätze · automatische Bereinigung nach 30 Tagen')}</div><p class="note">Ältere Einsätze und Dienste werden nicht automatisch gelöscht. Sichere deine Daten regelmäßig außerhalb der App.</p>`;
 }
-async function showOriginStorage129(){try{const host=document.querySelector('#originStorage129');if(!host||!globalThis.navigator?.storage?.estimate)return;const value=await navigator.storage.estimate();if(!host.isConnected||!Number.isFinite(value.usage))return;host.textContent='Browser-Speicher der Website (insgesamt): '+formatSize129(value.usage);host.hidden=false}catch{}}
+async function showOriginStorage129(){
+ const host=document.querySelector('#originStorage129');
+ if(!host)return;
+ try{
+  if(!globalThis.navigator?.storage?.estimate){host.textContent='Nicht verfügbar';return}
+  const value=await navigator.storage.estimate();
+  if(!host.isConnected)return;
+  host.textContent=formatStorage1212(value?.usage);
+ }catch{if(host.isConnected)host.textContent='Nicht verfügbar'}
+}
 function settingsBackupAdvanced129(){return `<h1>Erweiterte Funktionen</h1>${advancedTools129()}<details class="setting-card174" data-keep174="csv"><summary>CSV-Dateien exportieren</summary>${btn('Einsätze CSV','exportIncidents')}${btn('Dienste CSV','exportDuties')}${departmentVisible('technique')?btn('Beschaffung CSV','exportProcurement'):''}</details><details class="setting-card174 danger-details" data-keep174="replace"><summary>Notfall-Wiederherstellung</summary><p class="note">Ersetzt enthaltene Datenbereiche eines vollständigen Backups. Erst eine aktuelle Sicherung erstellen. Teilbackups sind ausgeschlossen.</p><label>Enthaltene Datenbereiche ersetzen<input id="importReplace" type="file" accept="application/json,.json"></label></details>`}
 async function downloadPartial129(element){
  const form=document.querySelector('#selectBackup129');if(!form)return;
@@ -1064,7 +1081,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='widgetS
 function quarterCount101(items,year,month){const q=Math.floor(month/3);return items.filter(x=>typeof x.date==='string'&&x.date.slice(0,4)===String(year)&&/^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(x.date)&&Math.floor((Number(x.date.slice(5,7))-1)/3)===q).length}
 function homeMonthControls181(month,custom=false){return `<section class="home-period181" aria-label="Monatsübersicht"><div class="spaced">${btn('‹','homePrevMonth')}<div class="home-month-title101"><strong>${esc(month)}</strong>${pref('v101-home','quarter',true)?`<small>${Math.floor(state.homeCalendarMonth/3)+1}. Quartal: ${quarterCount101(state.data.incidents,state.homeCalendarYear,state.homeCalendarMonth)} ${quarterCount101(state.data.incidents,state.homeCalendarYear,state.homeCalendarMonth)===1?'Einsatz':'Einsätze'}</small>`:''}</div>${btn('›','homeNextMonth')}</div><div class="home-period-tools181"><label>Monat auswählen<input type="month" id="homeMonth184" value="${state.homeCalendarYear}-${String(state.homeCalendarMonth+1).padStart(2,'0')}"></label>${btn('Aktueller Monat','homeToday181')}</div></section>`}
 function myApp181(){const work=sortMenu172(menuGroups[1].entries).map(x=>x[0]).filter(departmentVisible),education=sortMenu172(menuGroups[3].entries).map(x=>x[0]).filter(departmentVisible);return `<h1>Meine App</h1><h2 class="menu-section184">Einsätze, Dienste & Organisation</h2><div class="nav-links174">${work.map(k=>navLink174(k)).join('')}</div><h2 class="menu-section184">Ausbildung & Erfolge</h2><div class="nav-links174">${education.map(k=>navLink174(k)).join('')}</div>${navLink174('settingsApp','Startseite und persönliche Navigation anpassen')}`}
-function system181(){return `<h1>Daten & System</h1><div class="nav-links174">${navLink174('settingsData','JSON-Sicherung, Abgleich und Wiederherstellung')}${navLink174('exportsPage','Dateien und Fachbereichsexporte')}${navLink174('trash','Gelöschte Einträge wiederherstellen')}</div><section class="panel"><h2>Systeminformationen</h2><button type="button" class="btn alt" data-tutorial183>Kurze Einführung erneut ansehen</button><p>FF-Tracker 1.12.11 · Lokale Konten</p><p>${tables.length} Datenbereiche · Datenbankschema 12</p></section>${dataCounts186()}`}
+function system181(){return `<h1>Daten & System</h1><div class="nav-links174">${navLink174('settingsData','JSON-Sicherung, Abgleich und Wiederherstellung')}${navLink174('exportsPage','Dateien und Fachbereichsexporte')}${navLink174('trash','Gelöschte Einträge wiederherstellen')}</div><section class="panel"><h2>Systeminformationen</h2><button type="button" class="btn alt" data-tutorial183>Kurze Einführung erneut ansehen</button><p>FF-Tracker 1.12.12 · Lokale Konten</p><p>${tables.length} Datenbereiche · Datenbankschema 12</p></section>${dataCounts186()}`}
 function incidentSettings181(){return `<h1>Einsätze anpassen</h1><div class="nav-links174">${['keywords','vehicles','positions','settingsInputFavorites','settingsRates'].map(k=>navLink174(k)).join('')}</div>`}
 function dutySettings181(){return `<h1>Dienste anpassen</h1><div class="nav-links174">${['categories','dutyTemplates182','settingsRates'].map(k=>navLink174(k)).join('')}</div>`}
 function publicSettings181(){return `<h1>Öffentlichkeitsarbeit anpassen</h1><div class="nav-links174">${['publicTemplates','publicSnippets172','publicHashtags172','publicPlatforms'].map(k=>navLink174(k)).join('')}</div>`}
@@ -1281,7 +1298,7 @@ export async function beginGuidedTour1114(){
  };
 }
 
-// 1.12.11: local, independently documented special-function compensation.
+// 1.12.12: local, independently documented special-function compensation.
 function roleRecords125(){return records125(state.data.preferences||[])}
 function roleYear125(){const y=Number(state.roleYear125);return Number.isInteger(y)&&y>=1900&&y<=2200?y:new Date().getFullYear()}
 function rolePaySummary125(y){
