@@ -1,3 +1,9 @@
+1.12.14 – 02.01.2027
+- Modern/Minimal: kompaktere, weniger gerahmte Navigation, Karten und Bedienelemente; eigene Akzentfarben und Symbolsprache bleiben erhalten.
+- Kalender: eine Monatsleiste mit direkter Monatsauswahl, kompakter Schnellfilter, ruhigere Tagesfelder und Kategorien, Monat/Agenda; Einträge und Farben unverändert.
+- Tatsächliche Höhe der Navigation für Scrollziele; iOS-Sicherheitsabstände und Tastaturfokus berücksichtigt.
+- Alle fünf Designs, Arbeitsbereichsprofile, Datenbanken, Offline-Funktionen und Navigation bleiben erhalten.
+
 FF-Tracker 1.12.13 — 02.01.2027
 Visuelle Weiterentwicklung aller Ansichten, besonders Modern und Minimal. Konsistente Lucide-Navigationssymbole, lokale Open-Props-Variablen, dezente gruppierte Menülisten, übersichtliche Formulare, ruhigere Kennzahlen, kompakte Navigation und respektierte Bewegungseinstellungen. Classic, XP und MP behalten die Charakteristik. Navigationsreihenfolge, gespeicherte Einstellungen, Profile, IndexedDB, Backup, PDF, Tutorial und Berechnungen unverändert. Kein externer Laufzeitdienst. Mobbin-Recherche wegen kostenpflichtigem Zugang nicht möglich.
 

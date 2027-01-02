@@ -891,7 +891,7 @@ html[data-design] .nav-shell182{isolation:isolate}
 @media(min-width:700px){.report-step119 .report-checks119{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}.report-config119{max-width:780px}.report-step119 .period-box{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:350px){.report-step119{padding:11px}.report-step119 .period-box .row{grid-template-columns:1fr}.report-presets119 .btn{font-size:10px}.report-selected119{font-size:10px}.report-export-buttons119 .btn{padding-inline:9px}}
 
-/* 1.12.13: compact, interactive analysis views. */
+/* 1.12.14: compact, interactive analysis views. */
 .analysis-mode1120{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
 .analysis-mode1120 .btn{min-width:0;white-space:normal;overflow-wrap:anywhere;letter-spacing:0;font-size:12px;min-height:44px;margin:0;padding:7px 4px}
 .analysis-grid1120{margin:0;gap:7px}
@@ -952,7 +952,7 @@ html[data-design] .nav-shell182{isolation:isolate}
 @media(min-width:720px){.stats-core117{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:350px){.analysis-kpi1120 .metric{font-size:17px!important}.analysis-mode1120 .btn{font-size:10px}.analysis-rank1120{flex-wrap:wrap}.analysis-matrix1120 th:first-child{min-width:85px;max-width:90px}}
 
-/* 1.12.13 – responsive relationships, no horizontal scroll */
+/* 1.12.14 – responsive relationships, no horizontal scroll */
 .rel-row1121{min-width:0;padding:12px 0;border-bottom:1px solid var(--line,#7775);overflow-wrap:anywhere}
 .rel-row1121:last-child{border-bottom:0}
 .rel-cells1121{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:6px 0}
@@ -968,7 +968,7 @@ html[data-design] .nav-shell182{isolation:isolate}
 .rel-scatter1121 svg{display:block;width:100%;max-width:460px;margin:auto;font-size:10px;overflow:visible}
 .rel-scatter1121 small{display:block;font-size:.78rem}
 
-/* 1.12.13 – local statistical insights */
+/* 1.12.14 – local statistical insights */
 .insight-period1122{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
 .insight-period1122 small,.insight-period1122 strong{display:block;overflow-wrap:anywhere}
 .insight-card1122{margin:10px 0;min-width:0}
@@ -979,7 +979,7 @@ html[data-design] .nav-shell182{isolation:isolate}
 .insight-record1122{display:flex;flex-wrap:wrap;text-align:left;align-items:center;justify-content:space-between;gap:4px 8px;min-width:0;white-space:normal;overflow-wrap:anywhere}
 .insight-record1122 strong{min-width:0;overflow-wrap:anywhere}
 
-/* 1.12.13 – compact, profile-specific statistics (same theme tokens) */
+/* 1.12.14 – compact, profile-specific statistics (same theme tokens) */
 .profile-stat-favs1123{margin:6px 0 12px}
 .profile-stat-settings1123{margin-bottom:16px;min-width:0}
 .profile-stat-settings-grid1123{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px 12px}
@@ -987,7 +987,7 @@ html[data-design] .nav-shell182{isolation:isolate}
 .profile-stat-classic1123{margin-top:12px}
 .profile-stat-classic1123 summary{white-space:normal;overflow-wrap:anywhere}
 
-/* 1.12.13 – statistics that can be read at a glance */
+/* 1.12.14 – statistics that can be read at a glance */
 .meal-chart1124{border-top:1px solid var(--line);padding-top:14px;margin:16px 0 20px;min-width:0;--meal-profit:#68dca0;--meal-loss:#ff8c8c}
 :root[data-mode="light"] .meal-chart1124{--meal-profit:#157446;--meal-loss:#b52f38}
 .meal-chart1124 h3{margin:0 0 6px;font-size:1rem;line-height:1.35;color:var(--ink)}
@@ -1018,7 +1018,7 @@ html[data-design] .nav-shell182{isolation:isolate}
 .meal-compare-grid1124 strong{font-size:1.1rem;color:var(--ink)}
 .meal-compare-grid1124 small{color:var(--muted)}
 
-/* 1.12.13: responsive touch interactions, no artificial waiting, no layout animations. */
+/* 1.12.14: responsive touch interactions, no artificial waiting, no layout animations. */
 :root{--motion-fast116:90ms;--motion-normal116:165ms}
 button:not(:disabled),a.btn,summary,[data-action][role="button"]{touch-action:manipulation}
 :where(button,a,summary,input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -1058,7 +1058,7 @@ button:not(:disabled),a.btn,summary,[data-action][role="button"]{touch-action:ma
 .role-editor125 .role-actions125>*{flex:1 1 105px}
 @media(min-width:700px){.role-totals125{grid-template-columns:repeat(3,minmax(0,1fr))}.role-totals125>.panel:last-child{grid-column:auto}}
 
-/* 1.12.13: Startup errors remain legible below the iPhone status bar. */
+/* 1.12.14: Startup errors remain legible below the iPhone status bar. */
 .ff-start-error126{box-sizing:border-box;width:min(100%,520px);margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 32px) 20px max(24px,env(safe-area-inset-bottom,0px));color:var(--ink,#eff5db);overflow-wrap:anywhere;line-height:1.55}
 .ff-start-error126>p:first-child{color:var(--muted,#b4bcc7);font-size:.875rem}
 .ff-start-error126 h1{font-size:clamp(1.35rem,5vw,1.8rem);margin:16px 0;letter-spacing:normal}
@@ -1067,7 +1067,7 @@ button:not(:disabled),a.btn,summary,[data-action][role="button"]{touch-action:ma
 .ff-start-error126 details{margin:16px 0}
 .ff-start-error126 pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:.81rem}
 
-/* 1.12.13: Jahresabrechnung and tariff choice, scoped to these screens. */
+/* 1.12.14: Jahresabrechnung and tariff choice, scoped to these screens. */
 .year-pay127{display:grid;min-width:0;gap:12px;--pay-paid127:#98dcb4;--pay-partial127:#f5c27b}
 html[data-mode="light"] .year-pay127,html[data-design="retroxp"] .year-pay127,html[data-design="mpfeuer"] .year-pay127{--pay-paid127:#216b40;--pay-partial127:#835918}
 .pay-toolbar127{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
@@ -1147,7 +1147,7 @@ label.incident-tariff-option127{display:flex;align-items:center;gap:8px;min-heig
 @media(min-width:650px){.pay-quarter-summary127 .pay-quarter-title127>span{font-size:14px}.pay-quarter-value127{max-width:unset}.pay-annual-values127 strong{font-size:27px}.pay-quarter-value127>strong{font-size:17px}.pay-edit127 form{max-width:560px}}
 @media(max-width:350px){.year-pay127 .pay-quarter-summary127{gap:5px;grid-template-columns:minmax(0,1fr) minmax(0,auto) 12px}.pay-quarter-value127{max-width:102px}.year-pay127 .pay-annual127{padding:11px}.pay-annual-values127>div+div{padding-left:9px}.pay-year-picker127{grid-template-columns:39px minmax(0,1fr) 39px}.pay-toolbar127{gap:5px}.year-pay127 .pay-pdf127{padding:8px}.pay-pdf127 svg{display:none}}
 
-/* 1.12.13 – two opt-in desktop dark palettes. Existing light styles are unchanged. */
+/* 1.12.14 – two opt-in desktop dark palettes. Existing light styles are unchanged. */
 .desktop-mode128{display:none}
 html:is([data-design="retroxp"],[data-design="mpfeuer"]) .desktop-mode128{display:block}
 .top-nav174 button .profile-nav-icon115{display:flex;align-items:center;justify-content:center;min-height:22px}
@@ -1247,7 +1247,7 @@ html[data-mode="dark"]:is([data-design="retroxp"],[data-design="mpfeuer"]) .year
 .header-settings svg,.button-icon128 svg{width:19px;height:19px;flex-shrink:0;display:block}
 .button-icon128{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%}
 
-/* 1.12.13 – compact incident editor, separate list and data-management overview. */
+/* 1.12.14 – compact incident editor, separate list and data-management overview. */
 .incident-editor129{min-width:0;max-width:760px;margin:0 auto}
 .keyword-row129{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:7px;align-items:end;margin:12px 0}
 .keyword-row129 .picker-field{margin:0;min-width:0}
@@ -1287,7 +1287,7 @@ html[data-mode="dark"]:is([data-design="retroxp"],[data-design="mpfeuer"]) .year
 .backup-preview .stats-grid .panel{min-width:0;overflow-wrap:anywhere}
 @media(max-width:350px){.backup-status129 .btn{font-size:.87rem}.backup-page129 .nav-link174{padding-inline:7px;gap:7px}.keyword-row129{gap:5px}}
 
-/* 1.12.13 – kompakte Bereichsmenüs und getrennte Listen */
+/* 1.12.14 – kompakte Bereichsmenüs und getrennte Listen */
 .record-submenu1210 .nav-link174{min-height:54px;margin:0;padding-block:10px}
 .record-list-head1210{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:3px 0 10px}
 .record-list-head1210>strong{flex:1 1 auto;min-width:0}
@@ -1296,7 +1296,7 @@ html[data-mode="dark"]:is([data-design="retroxp"],[data-design="mpfeuer"]) .year
 .record-list-actions1210 .record-stats1210{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;padding:0}
 .record-stats1210 svg{width:21px;height:21px;flex-shrink:0}
 
-/* 1.12.13 – Statistikbereich und Zeitraum kompakt zusammenfassen. */
+/* 1.12.14 – Statistikbereich und Zeitraum kompakt zusammenfassen. */
 .stats-toolbar1211{display:grid;gap:10px;padding:12px;margin:12px 0}
 .stats-area1211{display:flex;align-items:end;gap:8px;min-width:0}
 .stats-area1211>label{flex:1;min-width:0;margin:0;font-size:.81rem;color:var(--muted)}
@@ -1318,7 +1318,7 @@ html[data-mode="dark"]:is([data-design="retroxp"],[data-design="mpfeuer"]) .year
 @media(min-width:650px){.stats-period1211 .stats-period-fields1211{grid-template-columns:repeat(3,minmax(0,1fr))}.stats-period1211 .period-field:last-child:nth-child(odd):not(:only-of-type){grid-column:auto}.stats-period1211 .period-field:only-of-type{grid-column:1/-1}}
 @media(max-width:350px){.stats-toolbar1211{padding:9px;gap:8px}.stats-area1211{gap:6px}.stats-period1211 .period-box>.row{grid-template-columns:minmax(0,1fr)}}
 
-/* 1.12.13 – klar abgegrenzte Speicherschätzungen und nachvollziehbare Mengen. */
+/* 1.12.14 – klar abgegrenzte Speicherschätzungen und nachvollziehbare Mengen. */
 .storage-summary1212{padding:12px 14px}
 .storage-summary-item1212+.storage-summary-item1212{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 .storage-heading1212{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;font-weight:700}

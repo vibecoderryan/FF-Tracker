@@ -1,0 +1,304 @@
+/* Open Props: selected original CSS variables (MIT); see THIRD_PARTY_LICENSES.txt. */
+:where(html){
+ --size-1:.25rem;
+ --size-2:.5rem;
+ --size-3:1rem;
+ --size-4:1.25rem;
+ --size-5:1.5rem;
+ --size-7:2rem;
+ --size-fluid-1:clamp(.5rem, 1vw, 1rem);
+ --radius-2:5px;
+ --radius-3:1rem;
+ --radius-4:2rem;
+ --ease-out-3:cubic-bezier(0, 0, .3, 1);
+ --ease-out-4:cubic-bezier(0, 0, .1, 1);
+}
+/* FF-Tracker 1.12.14 — shared, offline design layer.
+   Existing component structure, route order, theme choices and density are retained. */
+:root {
+  --ff-space:var(--size-3);--ff-gap:var(--size-2);
+  --ff-motion:var(--ease-out-3);
+  --motion-ease116:var(--ff-motion);
+}
+html {scroll-padding-top:calc(120px + env(safe-area-inset-top));}
+:root :is(.nav-link174,.setting-card174,.panel,.item,.page-head186,.nav182 button,.widget-card185){min-width:0}
+:root .nav182 button strong {overflow-wrap:anywhere;line-height:1.2}
+:root .profile-nav-icon115 svg {width:23px;height:23px}
+:root .nav-icon184 svg {width:22px;height:22px}
+:root .header-settings svg {width:20px;height:20px;flex-shrink:0}
+:root .grid {align-items:stretch}
+:root .grid>.panel {margin-top:0;min-width:0}
+:root .metric {font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.025em}
+:root .note {overflow-wrap:break-word}
+:root :is(.nav-shell182,.app-main) {min-width:0}
+:root .page-head186 h1 {overflow-wrap:break-word}
+:root :is(.nav-link174,.calendar-event,.setting-card174 summary,.compact-item summary) {touch-action:manipulation}
+:root :is(.btn,input:not([type=checkbox]):not([type=radio]),select,textarea):not([hidden]) {max-width:100%}
+:root :is(button,input,select,textarea,summary):focus-visible {outline-offset:3px}
+:root .nav-shell182 .brand-icon {object-fit:contain;flex-shrink:0}
+:root .bar {overflow:hidden}
+:root .bar>div {border-radius:inherit}
+:root .stats-panel-head117 h2 {margin-top:0}
+:root .stats-period1211 {padding-top:var(--size-2)}
+:root .stats-toolbar1211 .stats-star1211 {flex-shrink:0}
+:root .nav-shell182 .header-settings {flex-shrink:0}
+:root:not(.compact172) .app-main .nav-link174 {min-height:54px}
+:root :is(.day,.btn,.nav-link174,.setting-card174 summary) {-webkit-tap-highlight-color:transparent}
+
+/* Contemporary themes share a softer hierarchy: text first, colour for action. */
+html:is([data-design="modern"],[data-design="minimal"]) {
+  --ff-canvas:var(--theme-surface-090b08);
+  --ff-control:var(--surface-alt);
+  --ff-border:var(--line);
+  --ff-card-radius:15px;
+  --ff-control-radius:11px;
+  --ff-shadow:0 2px 6px #0000000c,0 8px 26px #00000008;
+  font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Arial,sans-serif;
+  font-size:15px;
+  line-height:1.5;
+}
+html[data-design="modern"] {--radius:var(--ff-card-radius)}
+html[data-design="modern"][data-mode="dark"] {
+  --ff-canvas:#11151b;--surface:#191f28;--surface-alt:#25303d;
+  --ink:#eef1f6;--muted:#b3bdcc;--line:#354150;
+  --theme-surface-090b08:var(--ff-canvas);--theme-surface-0d100b:var(--ff-canvas);
+  --theme-surface-11150f:var(--surface);--theme-ink-eff5db:var(--ink);
+  --theme-edge-38422b:var(--line);--theme-edge-354027:var(--line);
+  --ff-shadow:0 1px 5px #0002;
+}
+html[data-design="modern"][data-mode="light"] {
+  --ff-canvas:#f5f6f8;--surface:#fff;--surface-alt:#edf0f4;
+  --ink:#202a38;--muted:#556375;--line:#dbe1e9;
+  --theme-surface-090b08:var(--ff-canvas);--theme-surface-0d100b:var(--ff-canvas);
+  --theme-surface-11150f:var(--surface);--theme-ink-eff5db:var(--ink);
+  --theme-edge-38422b:var(--line);--theme-edge-354027:var(--line);
+}
+html[data-design="minimal"] {--ff-card-radius:6px;--ff-control-radius:6px;--ff-shadow:none}
+html:is([data-design="modern"],[data-design="minimal"]) body {background:var(--ff-canvas);color:var(--ink)}
+html:is([data-design="modern"],[data-design="minimal"]) :is(h1,h2,.itemtitle,.nav-link174 strong) {letter-spacing:-.018em}
+html:is([data-design="modern"],[data-design="minimal"]) h1 {font-size:clamp(23px,6vw,32px);font-weight:720;line-height:1.2}
+html:is([data-design="modern"],[data-design="minimal"]) h2 {font-size:17px;font-weight:650;line-height:1.35;margin:22px 0 10px}
+html:is([data-design="modern"],[data-design="minimal"]) .micro {text-transform:none;letter-spacing:0;font-size:12px;line-height:1.35;font-weight:550;color:var(--muted)}
+html:is([data-design="modern"],[data-design="minimal"]) .note {font-size:13px;line-height:1.55;color:var(--muted)}
+html:is([data-design="modern"],[data-design="minimal"]) label {font-size:13px;font-weight:550;line-height:1.35;color:var(--muted)}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-shell182 {background:var(--ff-canvas);box-shadow:none;padding-bottom:7px}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-shell182 header {border-bottom:0;padding:4px 0 6px;min-height:47px;margin:0}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-shell182 .brand {color:var(--ink);font-weight:760;font-size:clamp(16px,4.7vw,21px)}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-shell182 .brand-icon {width:25px;height:25px}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-shell182 .header-settings {border:1px solid var(--ff-border);background:var(--surface);color:var(--ink);border-radius:var(--ff-control-radius);padding:5px 9px}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-shell182 .header-settings span {font-size:12px;font-weight:600}
+html[data-design="modern"] .top-nav174 {padding:4px;gap:3px;border-radius:var(--ff-card-radius);background:var(--surface);border:1px solid var(--ff-border);margin-bottom:0}
+html:is([data-design="modern"],[data-design="minimal"]) .top-nav174 button {border-radius:var(--ff-control-radius);font-weight:600;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 1px}
+html[data-design="modern"] .top-nav174 button[aria-current=page] {background:var(--surface-alt);border-color:transparent;color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+html:is([data-design="modern"],[data-design="minimal"]) .top-nav174 button strong {font-size:11.5px;font-weight:620}
+html[data-design="modern"] .app-main {background:transparent;padding-top:var(--size-3)}
+html:is([data-design="modern"],[data-design="minimal"]) .page-head186 {gap:var(--size-2);margin-bottom:var(--size-3)}
+html:is([data-design="modern"],[data-design="minimal"]) .page-head186 .btn {border-width:1px}
+html:is([data-design="modern"],[data-design="minimal"]) .page-head186 .back186 {width:44px;background:var(--surface);color:var(--ink);border-color:var(--line);font-size:24px}
+html:is([data-design="modern"],[data-design="minimal"]) :is(.panel,.item,.home-period181,.setting-card174,.widget-card185,.calendar-widget) {
+  border-radius:var(--ff-card-radius);border-color:var(--ff-border);box-shadow:var(--ff-shadow);
+}
+html[data-design="modern"] :is(.panel,.item,.home-period181,.setting-card174,.calendar-widget,.widget-card185) {background:var(--surface)}
+html:is([data-design="modern"],[data-design="minimal"]):not(.compact172) :is(.panel,.item,.setting-card174) {padding:var(--size-3)}
+html:is([data-design="modern"],[data-design="minimal"]) .compact-item {padding:0!important}
+html:is([data-design="modern"],[data-design="minimal"]) :is(.dashboard-grid,.stats-grid) {gap:10px}
+html:is([data-design="modern"],[data-design="minimal"]) :is(.dashboard-grid,.stats-grid)>.panel {display:flex;flex-direction:column;justify-content:flex-start;gap:4px}
+html:is([data-design="modern"],[data-design="minimal"]) :is(.dashboard-grid,.stats-grid) .metric {margin-top:5px;color:var(--ink);font-size:clamp(23px,6vw,34px);font-weight:740;line-height:1.15;overflow-wrap:anywhere}
+html:is([data-design="modern"],[data-design="minimal"]) :is(.dashboard-grid,.stats-grid) .note {font-size:12px}
+html:is([data-design="modern"],[data-design="minimal"]) .home-period181 {padding:12px;gap:6px}
+html:is([data-design="modern"],[data-design="minimal"]) .home-period181 .spaced button {border-width:1px;border-color:var(--line);color:var(--ink);border-radius:var(--ff-control-radius)}
+html:is([data-design="modern"],[data-design="minimal"]) .menu-section184 {font-weight:650;font-size:13px!important;letter-spacing:0;text-transform:none;margin:20px 2px 7px!important}
+/* Only direct navigation row groups are joined. Other cards and custom layouts remain intact. */
+html[data-design="modern"] .nav-links174:has(>.nav-link174):not(:has(>:not(.nav-link174))) {gap:0;background:var(--surface);border:1px solid var(--ff-border);border-radius:var(--ff-card-radius);box-shadow:var(--ff-shadow);overflow:clip}
+html[data-design="modern"] .nav-links174:has(>.nav-link174):not(:has(>:not(.nav-link174)))>.nav-link174 {border:0;border-bottom:1px solid var(--ff-border);border-radius:0;background:transparent;box-shadow:none;min-height:58px}
+html[data-design="modern"] .nav-links174:has(>.nav-link174):not(:has(>:not(.nav-link174)))>.nav-link174:last-child {border-bottom:0}
+html[data-design="modern"] .nav-links174:has(>.nav-link174):not(:has(>:not(.nav-link174)))>.nav-link174:focus-visible {outline-offset:-3px}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-link174:has(.nav-icon184) {grid-template-columns:32px minmax(0,1fr) 16px;gap:10px;padding:10px 12px}
+html[data-design="modern"] .nav-link174 .nav-icon184 {display:grid;place-items:center;width:32px;height:32px;border-radius:var(--ff-control-radius);background:var(--surface-alt);color:var(--ink);border:0;box-shadow:none}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-link174 strong {font-size:15px;font-weight:650;color:var(--ink);line-height:1.32}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-link174 small {font-size:12px;line-height:1.4;margin-top:3px;color:var(--muted)}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-link174 b {font-weight:500;color:var(--muted);font-size:22px}
+html:is([data-design="modern"],[data-design="minimal"]) .setting-card174>summary {font-weight:650;line-height:1.35}
+html:is([data-design="modern"],[data-design="minimal"]) .setting-card174>summary::after {color:var(--muted);font-weight:500}
+html:is([data-design="modern"],[data-design="minimal"]) :is(.btn,input:not([type=checkbox]):not([type=radio]),select,textarea) {border-radius:var(--ff-control-radius);border-width:1px}
+html:is([data-design="modern"],[data-design="minimal"]) .btn {font-weight:650;line-height:1.35;min-height:44px;padding:11px 12px;letter-spacing:0}
+html:is([data-design="modern"],[data-design="minimal"]) .btn.small {padding:7px 10px}
+html:is([data-design="modern"],[data-design="minimal"]) .btn.alt:not(.danger) {color:var(--ink);background:var(--surface);border-color:var(--line)}
+html:is([data-design="modern"],[data-design="minimal"]) .btn.alt[aria-pressed=true] {border-color:var(--accent);color:var(--accent);background:var(--surface-alt)}
+html:is([data-design="modern"],[data-design="minimal"]) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {background:var(--surface);color:var(--ink);border-color:var(--line);padding:11px 12px}
+html:is([data-design="modern"],[data-design="minimal"]) :is(input,textarea)::placeholder {color:var(--muted);opacity:.85}
+html:is([data-design="modern"],[data-design="minimal"]) .check-row {font-weight:500}
+html:is([data-design="modern"],[data-design="minimal"]) .bar {border-radius:999px;height:7px;background:var(--surface-alt)}
+html:is([data-design="modern"],[data-design="minimal"]) .stats-toolbar1211 {padding:12px;gap:8px}
+html:is([data-design="modern"],[data-design="minimal"]) .stats-panel117 h2 {margin:0}
+html:is([data-design="modern"],[data-design="minimal"]) .stats-panel-head117 small {line-height:1.45}
+html:is([data-design="modern"],[data-design="minimal"]) .stats-star1211.is-favorite {color:var(--accent)!important}
+html:is([data-design="modern"],[data-design="minimal"]) :is(.choice-panel,.pdf-dialog-panel,.edit-dialog184,.tutorial183) {border-radius:var(--ff-card-radius)}
+html:is([data-design="modern"],[data-design="minimal"]) .empty {border-radius:var(--ff-control-radius);padding:var(--size-4);font-size:13px}
+html:is([data-design="modern"],[data-design="minimal"]) .itemtitle {font-size:15px;font-weight:670;line-height:1.35}
+html:is([data-design="modern"],[data-design="minimal"]) .day:not(.selected) {border-color:var(--line)}
+html:is([data-design="modern"],[data-design="minimal"]) .day {border-radius:var(--ff-control-radius)}
+html:is([data-design="modern"],[data-design="minimal"]) .auth-shell180 {border-radius:var(--ff-card-radius)}
+/* Compact mode remains compact even in grouped lists. */
+html.compact172:is([data-design="modern"],[data-design="minimal"]) .nav-links174>.nav-link174 {min-height:44px;padding:6px 10px}
+html.compact172:is([data-design="modern"],[data-design="minimal"]) .setting-card174 {padding:7px 10px}
+html.compact172:is([data-design="modern"],[data-design="minimal"]) .nav-link174 small {margin-top:1px}
+/* Respect both app-level motion preference and OS reduced-motion. */
+@media(prefers-reduced-motion:no-preference) {
+  :root:not([data-motion="off"]):not(.motion-tour116) :is(.nav-link174,.btn,.top-nav174 button,.header-settings,.setting-card174 summary) {transition:background-color 140ms var(--ease-out-3),border-color 140ms var(--ease-out-3),color 140ms var(--ease-out-3),transform 120ms var(--ease-out-4)}
+}
+@media(hover:hover) and (pointer:fine) {
+  html:is([data-design="modern"],[data-design="minimal"]) :is(.nav-link174,.btn.alt,.header-settings,.top-nav174 button):not(:disabled):hover {background-color:var(--surface-alt)}
+}
+@media(max-width:370px) {
+  html:is([data-design="modern"],[data-design="minimal"]) .nav-shell182 .brand {font-size:15px}
+  html:is([data-design="modern"],[data-design="minimal"]) .nav-shell182 .header-settings span {font-size:11px}
+  html:is([data-design="modern"],[data-design="minimal"]) .top-nav174 button strong {font-size:10.5px}
+  html:is([data-design="modern"],[data-design="minimal"]) :is(.dashboard-grid,.stats-grid)>.panel {padding:11px}
+  html:is([data-design="modern"],[data-design="minimal"]) .nav-link174:has(.nav-icon184) {grid-template-columns:29px minmax(0,1fr) 13px;gap:8px}
+  html[data-design="modern"] .nav-link174 .nav-icon184 {width:29px;height:29px}
+}
+@media print {html {scroll-padding-top:0}}
+/* Classic keeps the neon identity, but the information hierarchy feels less mechanical. */
+html[data-design="classic"] .nav-shell182 {padding-bottom:7px}
+html[data-design="classic"] .nav-shell182 header {padding-block:3px 6px}
+html[data-design="classic"] .nav182 button strong {font-weight:650;font-size:11px}
+html[data-design="classic"] .nav-link174 strong {font-weight:700;letter-spacing:0}
+html[data-design="classic"] .nav-link174 small {font-size:12px;line-height:1.45}
+html[data-design="classic"] .page-head186 h1 {letter-spacing:.025em;line-height:1.25}
+html[data-design="classic"] :is(.dashboard-grid,.stats-grid) .micro {text-transform:none;letter-spacing:.01em;font-size:12px;line-height:1.35}
+html[data-design="classic"] :is(.dashboard-grid,.stats-grid) .metric {font-size:clamp(23px,6vw,32px);font-weight:750;margin-top:8px}
+html[data-design="classic"] .menu-section184 {text-transform:none;letter-spacing:.02em}
+html[data-design="classic"] .note {font-size:12px;line-height:1.55}
+/* Desktop-inspired modes: only shared readability and spacing, no palette reset. */
+html:is([data-design="retroxp"],[data-design="mpfeuer"]) .nav-link174 small {font-size:12px;line-height:1.4}
+html:is([data-design="retroxp"],[data-design="mpfeuer"]) .nav-link174 strong {font-weight:650;line-height:1.35}
+html:is([data-design="retroxp"],[data-design="mpfeuer"]) .note {line-height:1.5}
+
+/* 1.12.14 — content-first, compact FF-Tracker. Keep hit regions, reduce decorative chrome.
+   Scope contemporary changes to Modern/Minimal; retain the distinct legacy themes. */
+.visually-hidden1214{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0}
+html[data-design]{scroll-padding-top:var(--ff-sticky-offset,calc(var(--safe-top103) + 145px))}
+html[data-design] .icon-save175,html[data-design] .ipad-sidebar{top:var(--ff-sticky-offset,calc(var(--safe-top103) + 145px))}
+html[data-design] .nav-shell182{overflow:visible;z-index:12}
+html[data-design] .nav-shell182::before{height:var(--safe-top103);left:-14px;right:-14px}
+:root .calendar-monthbar1214{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center;margin:6px 0 8px}
+:root .calendar-monthbar1214 .btn{width:44px;height:44px;min-height:44px;padding:0;margin:0;font-size:23px;line-height:1}
+:root .calendar-monthbar1214 .calendar-jump184{position:relative;display:block;margin:0;min-width:0}
+:root .calendar-monthbar1214 input{width:100%;max-width:100%;min-height:44px;min-width:0;text-align:center;padding:8px 7px;margin:0;font-weight:650}
+:root .calendar-widget .setting-card174{margin:8px 0;padding:0 10px}
+:root .calendar-widget .setting-card174>summary{min-height:44px;font-size:14px;gap:6px;line-height:1.35}
+:root .calendar-widget .setting-card174[open]{padding-bottom:10px}
+:root .calendar-widget .setting-card174[open]>summary{padding-bottom:4px;margin-bottom:8px}
+:root .calendar-widget .calendar-add1214{margin:8px 0}
+:root .calendar-add1214>summary:before{content:'+';font-size:19px;color:var(--accent);margin-right:1px}
+:root .calendar-add1214>summary{justify-content:flex-start}
+:root .calendar-add1214>summary:after{margin-left:auto}
+:root .calendar-widget .calendar-tools182{margin:5px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+:root .calendar-widget .calendar-tools182 .btn{margin:0;min-height:44px;padding:6px 8px;line-height:1.25}
+:root .calendar-widget .legend-choice183{gap:5px;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+:root .calendar-widget .legend-static115{min-height:26px;padding:2px 3px;border:0}
+:root .calendar-widget button.legend-choice183{min-height:44px}
+:root .calendar-widget .calendar-legend{gap:3px 8px;margin:8px 0;font-size:11px;align-items:center}
+:root .calendar-widget .calendar-number{font-variant-numeric:tabular-nums}
+:root .calendar-widget .color-calendar-day[aria-current="date"] .calendar-number{text-decoration:underline;text-underline-offset:3px}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-shell182{background:var(--ff-canvas);padding:3px 0 7px;border-bottom:1px solid var(--line);box-shadow:0 6px 10px -8px #0007}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-shell182 header{min-height:44px;padding:0 0 4px;gap:6px}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-shell182 .header-settings{min-height:44px;background:transparent;border-color:transparent;border-radius:12px;padding:4px 8px}
+html:is([data-design="modern"],[data-design="minimal"]) .top-nav174{background:var(--surface);border:0;gap:2px;padding:3px;border-radius:13px}
+html:is([data-design="modern"],[data-design="minimal"]) .top-nav174 button{min-height:44px;padding:3px 2px;gap:2px;border-radius:10px;box-shadow:none}
+html:is([data-design="modern"],[data-design="minimal"]) .top-nav174 button[aria-current=page]{background:var(--surface-alt);color:var(--accent);border:1px solid transparent;box-shadow:none}
+html:is([data-design="modern"],[data-design="minimal"]) .profile-nav-icon115 svg{width:20px;height:20px}
+html:is([data-design="modern"],[data-design="minimal"]) .top-nav174 button strong{font-size:11px;font-weight:650}
+html:is([data-design="modern"],[data-design="minimal"]) .page-head186{margin-bottom:10px;gap:6px}
+html:is([data-design="modern"],[data-design="minimal"]) .page-head186 h1{font-size:clamp(22px,6vw,29px);font-weight:760;text-wrap:balance}
+html:is([data-design="modern"],[data-design="minimal"]) .page-head186 .btn.alt{background:transparent;border-color:transparent;padding:4px 8px}
+html:is([data-design="modern"],[data-design="minimal"]) .app-main{padding-top:8px}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget{margin-top:16px;padding:12px;box-shadow:none;border:1px solid var(--line);border-radius:16px;min-width:0;background:var(--surface)}
+html[data-design="minimal"] .calendar-widget{border:0;border-radius:0;padding:8px 0;background:transparent}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget h2{margin:0 0 7px;font-size:16px;font-weight:760;color:var(--ink)}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .calendar-monthbar1214 .btn{background:transparent;border:0;color:var(--accent)}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .calendar-monthbar1214 input{background:var(--surface-alt);border:1px solid transparent;border-radius:12px}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .calendar-tools182 .btn{border-color:transparent;background:transparent;color:var(--ink);font-weight:600;text-align:left;padding-left:4px}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .setting-card174{background:var(--surface-alt);box-shadow:none;border-color:transparent;border-radius:11px}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .setting-card174:focus-within{border-color:var(--line)}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .setting-card174>summary:after{font-size:18px}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .calendar-legend{gap:2px 7px;font-size:11px;line-height:1.25;margin:6px 0 9px}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget button.legend-choice183{padding:3px 4px;background:transparent;border:0;border-radius:8px;color:var(--ink)}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .legend-choice183 .cal-icon175{width:19px;height:19px;border-radius:6px;box-shadow:none}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .legend-choice183 .cal-icon175 svg{width:14px;height:14px}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .seg186{gap:3px;background:var(--surface-alt);padding:3px;border-radius:12px;margin:5px 0}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .seg186 .btn{background:transparent;border:0;color:var(--muted);border-radius:9px;padding:5px 8px;min-height:44px;margin:0;box-shadow:none}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .seg186 .btn[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px #0003}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .colored-calendar{gap:2px;grid-auto-rows:auto}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .colored-calendar.with-weeks172{grid-template-columns:22px repeat(7,minmax(0,1fr))!important}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .colored-calendar .weekday-title{padding:4px 0;font-size:10px;font-weight:650;text-transform:uppercase}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .colored-calendar button.day{min-height:44px;padding:4px 1px;background:transparent;border:1px solid transparent;border-radius:11px;color:var(--ink);gap:3px;box-shadow:none}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .colored-calendar button.day.has{background:var(--surface-alt)}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .colored-calendar button.day.selected{border:1px solid var(--accent);background:var(--surface-alt);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .colored-calendar .calendar-number{font-size:13px;font-weight:660}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .calendar-dots{flex-wrap:wrap;min-height:5px;gap:2px}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .calendar-dot{width:5px;height:5px}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget h3{margin:12px 0 6px;font-size:14px;color:var(--ink)}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .empty{padding:13px;border:0;background:var(--surface-alt);border-radius:10px;color:var(--muted);text-transform:none}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .calendar-event{border-radius:11px;background:var(--surface-alt);border-top-color:transparent;border-right-color:transparent;border-bottom-color:transparent;padding:8px 10px;min-height:55px}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .calendar-event .event-category{text-transform:none;letter-spacing:0;font-size:11px}
+html:is([data-design="modern"],[data-design="minimal"]) .home-period181{padding:8px 10px;margin-bottom:10px;gap:5px;box-shadow:none}
+html:is([data-design="modern"],[data-design="minimal"]) :is(.dashboard-grid,.stats-grid){gap:7px}
+html:is([data-design="modern"],[data-design="minimal"]):not(.compact172) :is(.dashboard-grid,.stats-grid)>.panel{padding:10px 12px;gap:2px;box-shadow:none}
+html:is([data-design="modern"],[data-design="minimal"]) :is(.dashboard-grid,.stats-grid) .metric{font-size:clamp(21px,5.7vw,29px);margin-top:4px;line-height:1.1}
+html:is([data-design="modern"],[data-design="minimal"]) .dashboard-grid .panel:first-child .metric{color:var(--accent)}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-links174{gap:5px;margin:8px 0 12px}
+html[data-design="modern"] .nav-links174:has(>.nav-link174):not(:has(>:not(.nav-link174)))>.nav-link174{min-height:48px;padding-block:6px;box-shadow:none}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-link174:has(.nav-icon184){min-height:48px;padding:7px 10px;gap:9px;grid-template-columns:29px minmax(0,1fr) 15px}
+html[data-design="modern"] .nav-link174 .nav-icon184{width:29px;height:29px;border-radius:8px;color:var(--accent)}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-link174 strong{font-size:14px;font-weight:660}
+html:is([data-design="modern"],[data-design="minimal"]) .nav-link174 small{font-size:12px;margin-top:1px}
+html:is([data-design="modern"],[data-design="minimal"]) .setting-card174{padding:5px 11px;margin:9px 0;box-shadow:none}
+html:is([data-design="modern"],[data-design="minimal"]) .setting-card174>summary{min-height:44px;font-size:14px;line-height:1.35}
+html:is([data-design="modern"],[data-design="minimal"]) .btn{padding:8px 11px;min-height:44px;line-height:1.25}
+html:is([data-design="modern"],[data-design="minimal"]) .btn.small{padding:6px 9px;min-height:44px}
+html:is([data-design="modern"],[data-design="minimal"]) .btn.alt:not(.danger){border-color:var(--line);background:transparent}
+html:is([data-design="modern"],[data-design="minimal"]) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){padding:8px 10px;min-height:44px}
+html:is([data-design="modern"],[data-design="minimal"]) textarea{min-height:80px}
+html:is([data-design="modern"],[data-design="minimal"]) .period-reminder1111{gap:5px;border:0;border-left:3px solid var(--accent);background:var(--surface-alt);padding:8px 10px;margin:0 0 7px;box-shadow:none;border-radius:10px}
+html:is([data-design="modern"],[data-design="minimal"]) .period-reminder1111 strong{font-size:13px}
+html:is([data-design="modern"],[data-design="minimal"]) .period-reminder1111 p{margin:1px 0;font-size:12px;line-height:1.35}
+html:is([data-design="modern"],[data-design="minimal"]) .period-reminder1111 .btn{margin:0;border-color:transparent;background:transparent;color:var(--accent);font-size:11px;padding:4px 6px;text-align:left;min-height:44px;flex:0 1 auto}
+html:is([data-design="modern"],[data-design="minimal"]) .ipad-sidebar{border:0;background:transparent;padding:3px;gap:2px}
+html:is([data-design="modern"],[data-design="minimal"]) .ipad-sidebar .sidebar-group{color:var(--muted);border:0;background:transparent;border-radius:9px;padding:8px 10px;min-height:44px}
+html:is([data-design="modern"],[data-design="minimal"]) .ipad-sidebar .sidebar-group.current{background:var(--surface-alt);color:var(--accent)}
+html.compact172:is([data-design="modern"],[data-design="minimal"]) .nav-links174>.nav-link174{min-height:44px;padding-block:5px}
+html.compact172:is([data-design="modern"],[data-design="minimal"]) .calendar-widget{padding:8px}
+@media (max-width:370px){html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget{padding:8px}html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .colored-calendar.with-weeks172{grid-template-columns:18px repeat(7,minmax(0,1fr))!important}html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .calendar-legend{gap:1px 5px}html:is([data-design="modern"],[data-design="minimal"]) .top-nav174 button strong{font-size:10px}}
+@media (min-width:768px){html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .colored-calendar button.day{min-height:56px}html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .calendar-number{font-size:15px}}
+@media (hover:hover) and (pointer:fine){html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget button.day:not(.selected):hover,html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget button.legend-choice183:hover{background:var(--surface-alt)}}
+@media print{html[data-design]{scroll-padding-top:0}}
+
+/* A month label is readable in every locale. The real input fills the same region;
+   keyboard focus makes the native value visible for direct text editing. */
+:root .month-picker1214{position:relative;min-height:44px;background:var(--surface-alt);border-radius:var(--radius);border:1px solid var(--line);overflow:visible}
+:root .month-picker1214 .month-display1214{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:15px;color:var(--ink);padding:4px 8px;pointer-events:none;text-align:center}
+:root .month-picker1214 .month-display1214 strong{color:inherit;font-size:inherit;line-height:1.2}
+:root .month-picker1214 .month-display1214 svg{width:15px;height:15px;flex-shrink:0;color:var(--muted)}
+:root .month-picker1214 input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;color:var(--ink);border-radius:inherit}
+:root .month-picker1214:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+:root .month-picker1214 input:focus-visible{opacity:1}
+:root .calendar-controls1214{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr);gap:6px;align-items:start;margin:5px 0}
+:root .calendar-controls1214.calendar-controls-home1214{display:block}
+:root .calendar-controls1214:has(.filter184[open]){grid-template-columns:1fr}
+:root .calendar-controls1214 .calendar-tools182{margin:0;display:block}
+:root .calendar-controls1214 .calendar-tools182 button{width:100%;text-align:center}
+:root .calendar-controls1214 .filter184{margin:0}
+html:is([data-design="modern"],[data-design="minimal"]):not(.compact172) .calendar-widget .setting-card174{padding:0 10px}
+html:is([data-design="modern"],[data-design="minimal"]):not(.compact172) .calendar-widget .setting-card174[open]{padding-bottom:10px}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .setting-card174>summary{font-size:13px;font-weight:650}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .setting-card174>summary:after{content:'›';font-size:23px;line-height:1;color:var(--muted)}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .setting-card174[open]>summary:after{content:'⌄'}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .calendar-controls1214 .calendar-tools182 .btn.alt:not(.danger){border-color:transparent;background:var(--surface-alt);border-radius:11px;font-size:11px;min-height:44px}
+html:is([data-design="modern"],[data-design="minimal"]) .month-picker1214{border:0;border-radius:12px}
+html:is([data-design="modern"],[data-design="minimal"]) .home-period-tools181{grid-template-columns:minmax(0,1fr) minmax(94px,.65fr);align-items:end;gap:6px}
+html:is([data-design="modern"],[data-design="minimal"]) .home-period-tools181 label{font-size:11px}
+html:is([data-design="modern"],[data-design="minimal"]) .home-period-tools181>.btn{width:100%;min-height:44px;margin:0;padding:4px 6px;font-size:11px;white-space:normal}
+html:is([data-design="modern"],[data-design="minimal"]) .home-period-tools181 label input{margin-top:3px}
+@media (max-width:350px){:root .calendar-controls1214{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .setting-card174>summary{font-size:12px}html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .calendar-controls1214 .calendar-tools182 .btn.alt:not(.danger){font-size:10px}}
