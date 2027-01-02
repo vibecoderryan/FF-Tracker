@@ -1,28 +1,29 @@
-import {rolePrefix125,paymentPrefix125,records125,cleanPayment125,editRole125,dueDates125,overview125} from './function-pay-11212.js';
-import {rolePayHTML125} from './function-pay-ui-11212.js';
-import {normalizeStatsProfile1123,saveStatsProfile1123,createStatsSession1123} from './stats-profiles-11212.js';
-import {createStatsProfileUI1123} from './stats-profiles-ui-11212.js';
-import {createInsights1122} from './insights-ui-11212.js';
-import {createMealAnalysis1121} from './meal-analysis-ui-11212.js';
-import {createAnalysis1120} from './analysis-ui-11212.js';
-import {receiptCost,personalBalance,reimbursementSummary,buildReimbursement,reimbursementConflict} from './reimbursements-11212.js';
-import {backupMode1111,backupModes1111,nextDay1111,reminderState1111} from './reminders-11212.js';
-import {applyTheme187} from './theme-11212.js';
-import {activityScale187,activityMonths187} from './activity-11212.js';
-import {monthSummary,compareSummary,checkRecords,accountExport,visibleKinds} from './quality-11212.js';
-import {accountPolicy181} from './local-accounts-11212.js';
-import {metrics185,readWidget,writeWidget,clearWidget,widgetHTML,validMetrics} from './widgets-11212.js';
-import {COURSE_CATEGORY,courseMinutes,courseDays,courseVisible,dutyFitsCourse,courseCredits,courseRows,paymentsOf,paymentTotal,payoutStatus,paymentStateLabel} from './records-11212.js';
-import {currentWorkspace} from './workspace-11212.js';
-import {calendarIcons,iconGroups,defaultCalendarIcon,validCalendarIcon,resolveCalendarIcon,iconLabel,iconSvg,iconInk,findCalendarIcons} from './calendar-icons-11212.js';
-import {PARTIAL_FORMAT,groups129,selectedBackup129,backupSize129,backupYears129} from './backup-tools-11212.js';
-import {tables,all,put,remove,uid,backup,restore,mergeBackup,previewBackup,validateBackup,changeClothing,recover,saveReimbursement1113} from './store-11212.js';
-import {makeReport as generatePdf188} from './pdf-11212.js';
-import {getRates,incidentCents,dutyCents,dutyCompensation,newDutyPay,parseEuros,eurosText,newIncidentPay,incidentTariffLabel} from './compensation-11212.js';
-import {today,quarter,money,dateDE,duration,hours,incidentStats,avgPerWeek,csv} from './logic-11212.js';
-import {validDay,cleanJudging,judgingTotals} from './judging-11212.js';
-import {crewTypes,isStandby,incidentVehicleLabel,cleanAsue,asueDescription,asueTotals} from './asue-11212.js';
-import {parseDateUTC,dayOffset,inferredDutyEndDate,dutyMinutes,dutyOverlapsDate,weekdayCounts,weeklyCounts} from './date-utils-11212.js';
+import {uiIcon11213} from './ui-icons-11213.js';
+import {rolePrefix125,paymentPrefix125,records125,cleanPayment125,editRole125,dueDates125,overview125} from './function-pay-11213.js';
+import {rolePayHTML125} from './function-pay-ui-11213.js';
+import {normalizeStatsProfile1123,saveStatsProfile1123,createStatsSession1123} from './stats-profiles-11213.js';
+import {createStatsProfileUI1123} from './stats-profiles-ui-11213.js';
+import {createInsights1122} from './insights-ui-11213.js';
+import {createMealAnalysis1121} from './meal-analysis-ui-11213.js';
+import {createAnalysis1120} from './analysis-ui-11213.js';
+import {receiptCost,personalBalance,reimbursementSummary,buildReimbursement,reimbursementConflict} from './reimbursements-11213.js';
+import {backupMode1111,backupModes1111,nextDay1111,reminderState1111} from './reminders-11213.js';
+import {applyTheme187} from './theme-11213.js';
+import {activityScale187,activityMonths187} from './activity-11213.js';
+import {monthSummary,compareSummary,checkRecords,accountExport,visibleKinds} from './quality-11213.js';
+import {accountPolicy181} from './local-accounts-11213.js';
+import {metrics185,readWidget,writeWidget,clearWidget,widgetHTML,validMetrics} from './widgets-11213.js';
+import {COURSE_CATEGORY,courseMinutes,courseDays,courseVisible,dutyFitsCourse,courseCredits,courseRows,paymentsOf,paymentTotal,payoutStatus,paymentStateLabel} from './records-11213.js';
+import {currentWorkspace} from './workspace-11213.js';
+import {calendarIcons,iconGroups,defaultCalendarIcon,validCalendarIcon,resolveCalendarIcon,iconLabel,iconSvg,iconInk,findCalendarIcons} from './calendar-icons-11213.js';
+import {PARTIAL_FORMAT,groups129,selectedBackup129,backupSize129,backupYears129} from './backup-tools-11213.js';
+import {tables,all,put,remove,uid,backup,restore,mergeBackup,previewBackup,validateBackup,changeClothing,recover,saveReimbursement1113} from './store-11213.js';
+import {makeReport as generatePdf188} from './pdf-11213.js';
+import {getRates,incidentCents,dutyCents,dutyCompensation,newDutyPay,parseEuros,eurosText,newIncidentPay,incidentTariffLabel} from './compensation-11213.js';
+import {today,quarter,money,dateDE,duration,hours,incidentStats,avgPerWeek,csv} from './logic-11213.js';
+import {validDay,cleanJudging,judgingTotals} from './judging-11213.js';
+import {crewTypes,isStandby,incidentVehicleLabel,cleanAsue,asueDescription,asueTotals} from './asue-11213.js';
+import {parseDateUTC,dayOffset,inferredDutyEndDate,dutyMinutes,dutyOverlapsDate,weekdayCounts,weeklyCounts} from './date-utils-11213.js';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rates=()=>getRates(state.data.preferences||[]);
 const sumIncident=rows=>rows.reduce((n,x)=>n+incidentCents(x),0);
@@ -517,7 +518,7 @@ const actionHandler191=(name,id)=>action(name,id);
 
 let renderedPage174='',renderedMonth116='';
 let tourActive1114=false,tourDemoProfile1114=null;
-function render(){if(!tourActive1114)persistDrafts103();if(!departmentVisible(state.page)||(state.page==='clothing'&&!departmentVisible(state.division==='JF'?'clothingJF':'clothingEA')))state.page='home';const opened=renderedPage174===state.page?[...document.querySelectorAll('details[data-keep174][open]')].map(x=>x.dataset.keep174):[];const month116=state.homeCalendarYear+'-'+state.homeCalendarMonth;const pageChanged116=renderedPage174!==state.page;if(state.page==='stats'&&!tourActive1114){state.statsTab181=statsSession1123.enter(currentWorkspace().id,statsProfileConfig1123(),state.statsTab181,pageChanged116&&!state.restoreStats125);if(state.listStats1210&&statTabs191().some(([key])=>key===state.listStats1210))state.statsTab181=state.listStats1210;}state.listStats1210=null;state.restoreStats125=false;const monthChanged116=!pageChanged116&&state.page==='home'&&renderedMonth116!==month116;renderedPage174=state.page;renderedMonth116=month116;document.documentElement.classList.toggle('motion-tour116',tourActive1114);applyTheme174();const content=areaTools181(state.page,pages[state.page]());const shellStart125=`<div class="shell" style="${getCalendarKinds().map(([k])=>`--cal-${esc(k)}:${calendarColor(k)}`).join(';')}"><div class="nav-shell182"><header><button class="brand brand174" data-page="home" data-root183 aria-label="Startseite"><img class="brand-icon" src="./icon.svg" alt=""> FF-Tracker</button><button class="header-settings" data-page="settings" data-root183 aria-label="Einstellungen">${iconSvg('gear')} <span>Einstellungen</span></button></header>${topNav174()}</div><div class="app-layout">${sidebar()}<div class="app-main">${breadCrumbs()}`;
+function render(){if(!tourActive1114)persistDrafts103();if(!departmentVisible(state.page)||(state.page==='clothing'&&!departmentVisible(state.division==='JF'?'clothingJF':'clothingEA')))state.page='home';const opened=renderedPage174===state.page?[...document.querySelectorAll('details[data-keep174][open]')].map(x=>x.dataset.keep174):[];const month116=state.homeCalendarYear+'-'+state.homeCalendarMonth;const pageChanged116=renderedPage174!==state.page;if(state.page==='stats'&&!tourActive1114){state.statsTab181=statsSession1123.enter(currentWorkspace().id,statsProfileConfig1123(),state.statsTab181,pageChanged116&&!state.restoreStats125);if(state.listStats1210&&statTabs191().some(([key])=>key===state.listStats1210))state.statsTab181=state.listStats1210;}state.listStats1210=null;state.restoreStats125=false;const monthChanged116=!pageChanged116&&state.page==='home'&&renderedMonth116!==month116;renderedPage174=state.page;renderedMonth116=month116;document.documentElement.classList.toggle('motion-tour116',tourActive1114);applyTheme174();const content=areaTools181(state.page,pages[state.page]());const shellStart125=`<div class="shell" style="${getCalendarKinds().map(([k])=>`--cal-${esc(k)}:${calendarColor(k)}`).join(';')}"><div class="nav-shell182"><header><button class="brand brand174" data-page="home" data-root183 aria-label="Startseite"><img class="brand-icon" src="./icon.svg" alt=""> FF-Tracker</button><button class="header-settings" data-page="settings" data-root183 aria-label="Einstellungen">${uiIcon11213('gear')||iconSvg('gear')} <span>Einstellungen</span></button></header>${topNav174()}</div><div class="app-layout">${sidebar()}<div class="app-main">${breadCrumbs()}`;
 const mainClass125='page-transition'+(!tourActive1114&&pageChanged116?(state.backMotion125?' motion-back125':' motion-enter116'):'')+(!tourActive1114&&monthChanged116?' motion-month116':'');
 state.backMotion125=false;
 const statSwitch125=state.statSwitch125;state.statSwitch125=false;
@@ -1081,7 +1082,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='widgetS
 function quarterCount101(items,year,month){const q=Math.floor(month/3);return items.filter(x=>typeof x.date==='string'&&x.date.slice(0,4)===String(year)&&/^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(x.date)&&Math.floor((Number(x.date.slice(5,7))-1)/3)===q).length}
 function homeMonthControls181(month,custom=false){return `<section class="home-period181" aria-label="Monatsübersicht"><div class="spaced">${btn('‹','homePrevMonth')}<div class="home-month-title101"><strong>${esc(month)}</strong>${pref('v101-home','quarter',true)?`<small>${Math.floor(state.homeCalendarMonth/3)+1}. Quartal: ${quarterCount101(state.data.incidents,state.homeCalendarYear,state.homeCalendarMonth)} ${quarterCount101(state.data.incidents,state.homeCalendarYear,state.homeCalendarMonth)===1?'Einsatz':'Einsätze'}</small>`:''}</div>${btn('›','homeNextMonth')}</div><div class="home-period-tools181"><label>Monat auswählen<input type="month" id="homeMonth184" value="${state.homeCalendarYear}-${String(state.homeCalendarMonth+1).padStart(2,'0')}"></label>${btn('Aktueller Monat','homeToday181')}</div></section>`}
 function myApp181(){const work=sortMenu172(menuGroups[1].entries).map(x=>x[0]).filter(departmentVisible),education=sortMenu172(menuGroups[3].entries).map(x=>x[0]).filter(departmentVisible);return `<h1>Meine App</h1><h2 class="menu-section184">Einsätze, Dienste & Organisation</h2><div class="nav-links174">${work.map(k=>navLink174(k)).join('')}</div><h2 class="menu-section184">Ausbildung & Erfolge</h2><div class="nav-links174">${education.map(k=>navLink174(k)).join('')}</div>${navLink174('settingsApp','Startseite und persönliche Navigation anpassen')}`}
-function system181(){return `<h1>Daten & System</h1><div class="nav-links174">${navLink174('settingsData','JSON-Sicherung, Abgleich und Wiederherstellung')}${navLink174('exportsPage','Dateien und Fachbereichsexporte')}${navLink174('trash','Gelöschte Einträge wiederherstellen')}</div><section class="panel"><h2>Systeminformationen</h2><button type="button" class="btn alt" data-tutorial183>Kurze Einführung erneut ansehen</button><p>FF-Tracker 1.12.12 · Lokale Konten</p><p>${tables.length} Datenbereiche · Datenbankschema 12</p></section>${dataCounts186()}`}
+function system181(){return `<h1>Daten & System</h1><div class="nav-links174">${navLink174('settingsData','JSON-Sicherung, Abgleich und Wiederherstellung')}${navLink174('exportsPage','Dateien und Fachbereichsexporte')}${navLink174('trash','Gelöschte Einträge wiederherstellen')}</div><section class="panel"><h2>Systeminformationen</h2><button type="button" class="btn alt" data-tutorial183>Kurze Einführung erneut ansehen</button><p>FF-Tracker 1.12.13 · Lokale Konten</p><p>${tables.length} Datenbereiche · Datenbankschema 12</p></section>${dataCounts186()}`}
 function incidentSettings181(){return `<h1>Einsätze anpassen</h1><div class="nav-links174">${['keywords','vehicles','positions','settingsInputFavorites','settingsRates'].map(k=>navLink174(k)).join('')}</div>`}
 function dutySettings181(){return `<h1>Dienste anpassen</h1><div class="nav-links174">${['categories','dutyTemplates182','settingsRates'].map(k=>navLink174(k)).join('')}</div>`}
 function publicSettings181(){return `<h1>Öffentlichkeitsarbeit anpassen</h1><div class="nav-links174">${['publicTemplates','publicSnippets172','publicHashtags172','publicPlatforms'].map(k=>navLink174(k)).join('')}</div>`}
@@ -1206,11 +1207,12 @@ function customHome1110(p){
 function home(){const p=activeProfile1110();return p?customHome1110(p):legacyHome1110();}
 // Selected items only; available items are grouped in a compact add menu.
 function profileNavIcon115(k){
+ const directIcon=uiIcon11213(k);if(directIcon)return directIcon;
  if(k==='capture174'||k==='menuRoot'||k==='globalSearch'){
  const paths={capture174:'M12 4v16 M4 12h16',menuRoot:'M3 5h18 M3 12h18 M3 19h18',globalSearch:'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M15 15l6 6'};
  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;}
  const aliases={jfTraining:'clipboard',cateringStats:'chart',publicStats:'chart',judging:'medal',mealReimbursements:'euro',publicPosts:'news'};
- return iconSvg(aliases[k]||navIcons184[k]||'folder');
+ return uiIcon11213(aliases[k]||navIcons184[k])||iconSvg(aliases[k]||navIcons184[k]||'folder');
 }
 function profileGroup115(k){
  if(['incidents','duties','yearPay172','history','capture174'].includes(k))return 'Einsätze & Dienste';
@@ -1298,7 +1300,7 @@ export async function beginGuidedTour1114(){
  };
 }
 
-// 1.12.12: local, independently documented special-function compensation.
+// 1.12.13: local, independently documented special-function compensation.
 function roleRecords125(){return records125(state.data.preferences||[])}
 function roleYear125(){const y=Number(state.roleYear125);return Number.isInteger(y)&&y>=1900&&y<=2200?y:new Date().getFullYear()}
 function rolePaySummary125(y){
