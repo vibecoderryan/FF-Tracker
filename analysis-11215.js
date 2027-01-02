@@ -1,5 +1,5 @@
 // Pure, local statistics functions. Do not mutate saved records or infer missing times.
-import {parseDateUTC,inferredDutyEndDate,dayOffset} from './date-utils-11214.js';
+import {parseDateUTC,inferredDutyEndDate,dayOffset} from './date-utils-11215.js';
 const validDate=d=>!!parseDateUTC(d);
 const safeLabel=s=>String(s??'').trim()||'Nicht erfasst';
 const sum=(values)=>values.reduce((n,v)=>n+v,0);

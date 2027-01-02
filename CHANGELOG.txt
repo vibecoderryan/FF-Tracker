@@ -1,3 +1,9 @@
+1.12.15 – 02.01.2027
+- Statistik: kompakte Kennzahlen mit Lucide-Symbolen und Open-Props-basierter Gestaltung, ruhige Abschnitte und einheitliche Abstände.
+- Chart.js lokal integriert (4.6.5, MIT): responsive Säulen-, Linien- und Ringdiagramme mit exakten Werten, Touch-Details, datenneutralen leeren Ansichten und Fallback bei Ladefehlern.
+- Ranglisten zeigen zuerst die fünf wichtigsten Einträge, alle Werte bleiben aufklappbar. Diagrammtypen und Zeitraumfilter bleiben verfügbar.
+- Alle Designs, Profile, Zahlenlogik, historische Daten und PDF-Export unverändert; Offline-Cache enthält die neuen Diagrammdateien.
+
 1.12.14 – 02.01.2027
 - Modern/Minimal: kompaktere, weniger gerahmte Navigation, Karten und Bedienelemente; eigene Akzentfarben und Symbolsprache bleiben erhalten.
 - Kalender: eine Monatsleiste mit direkter Monatsauswahl, kompakter Schnellfilter, ruhigere Tagesfelder und Kategorien, Monat/Agenda; Einträge und Farben unverändert.
