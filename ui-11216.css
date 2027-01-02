@@ -13,7 +13,7 @@
  --ease-out-3:cubic-bezier(0, 0, .3, 1);
  --ease-out-4:cubic-bezier(0, 0, .1, 1);
 }
-/* FF-Tracker 1.12.15 — shared, offline design layer.
+/* FF-Tracker 1.12.16 — shared, offline design layer.
    Existing component structure, route order, theme choices and density are retained. */
 :root {
   --ff-space:var(--size-3);--ff-gap:var(--size-2);
@@ -175,7 +175,7 @@ html:is([data-design="retroxp"],[data-design="mpfeuer"]) .nav-link174 small {fon
 html:is([data-design="retroxp"],[data-design="mpfeuer"]) .nav-link174 strong {font-weight:650;line-height:1.35}
 html:is([data-design="retroxp"],[data-design="mpfeuer"]) .note {line-height:1.5}
 
-/* 1.12.15 — content-first, compact FF-Tracker. Keep hit regions, reduce decorative chrome.
+/* 1.12.16 — content-first, compact FF-Tracker. Keep hit regions, reduce decorative chrome.
    Scope contemporary changes to Modern/Minimal; retain the distinct legacy themes. */
 .visually-hidden1214{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0}
 html[data-design]{scroll-padding-top:var(--ff-sticky-offset,calc(var(--safe-top103) + 145px))}
@@ -303,7 +303,7 @@ html:is([data-design="modern"],[data-design="minimal"]) .home-period-tools181>.b
 html:is([data-design="modern"],[data-design="minimal"]) .home-period-tools181 label input{margin-top:3px}
 @media (max-width:350px){:root .calendar-controls1214{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .setting-card174>summary{font-size:12px}html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .calendar-controls1214 .calendar-tools182 .btn.alt:not(.danger){font-size:10px}}
 
-/* 1.12.15 — statistics only. Layout follows each theme; data and calculations are unchanged. */
+/* 1.12.16 — statistics only. Layout follows each theme; data and calculations are unchanged. */
 :root .stats-content181{gap:9px;min-width:0}
 :root .stats-toolbar1211{gap:7px;padding:8px 10px;margin:6px 0 10px}
 :root .stats-toolbar1211 .stats-period1211{padding-top:5px}
@@ -409,3 +409,64 @@ html:is([data-design="modern"],[data-design="minimal"]):not(.compact172) .stats-
 :root .stats-activity1215{container-type:inline-size}
 @container (min-width:620px){:root .stats-activity1215 .stats-panel-body117{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}:root .stats-activity1215 .chart-sub118+.chart-sub118{border-top:0;border-left:1px solid var(--line);padding-left:12px}:root .stats-activity1215 .chart-sub118:only-child{grid-column:1/-1}}
 @media (min-width:700px) and (max-width:999px){:root .stats-toolbar1211{grid-template-columns:1fr;gap:7px}:root .stats-toolbar1211 .stats-period1211{border-top:1px solid var(--line);padding-top:5px}:root .stats-content181 .stats-grid:has(>.stats-kpi1215){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 1.12.16 · direction-aware microinteractions, no layout change or dependency. */
+.switch-track1216{display:none}
+html:is([data-design="modern"],[data-design="minimal"]) label:has(>input[data-switch1216]){
+ position:relative;display:flex!important;align-items:center;gap:12px;min-height:44px;cursor:pointer
+}
+html:is([data-design="modern"],[data-design="minimal"]) label:has(>input[data-switch1216])>input[data-switch1216]{
+ position:absolute!important;opacity:0;width:1px!important;min-width:0!important;height:1px!important;min-height:0!important;
+ padding:0!important;margin:0!important;overflow:hidden;pointer-events:none
+}
+html:is([data-design="modern"],[data-design="minimal"]) .switch-text1216{order:0;flex:1;min-width:0;overflow-wrap:anywhere}
+html:is([data-design="modern"],[data-design="minimal"]) .switch-track1216{
+ order:1;display:block;position:relative;width:44px;height:26px;flex:0 0 44px;border-radius:20px;
+ border:1px solid var(--muted);background:var(--surface-alt);box-sizing:border-box
+}
+html:is([data-design="modern"],[data-design="minimal"]) .switch-track1216::after{
+ content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;
+ background:var(--muted);box-shadow:0 1px 3px #0003;transform:translateX(0)
+}
+html:is([data-design="modern"],[data-design="minimal"]) input[data-switch1216]:checked+.switch-track1216{background:var(--accent);border-color:var(--accent)}
+html:is([data-design="modern"],[data-design="minimal"]) input[data-switch1216]:checked+.switch-track1216::after{transform:translateX(18px);background:var(--on-accent)}
+html:is([data-design="modern"],[data-design="minimal"]) input[data-switch1216]:focus-visible+.switch-track1216{outline:2px solid var(--accent);outline-offset:3px}
+html:is([data-design="modern"],[data-design="minimal"]) input[data-switch1216]:disabled~span{opacity:.55;cursor:not-allowed}
+html:is([data-design="modern"],[data-design="minimal"]) .setting-card174>summary::after,
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .setting-card174>summary::after{
+ content:"";display:block;width:8px;height:8px;flex:0 0 8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);margin-right:4px
+}
+html:is([data-design="modern"],[data-design="minimal"]) .setting-card174[open]>summary::after,
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .setting-card174[open]>summary::after{content:"";transform:rotate(45deg)}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .seg186{isolation:isolate;position:relative;overflow:hidden}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .seg186 .btn[aria-pressed=true]{
+ position:relative;isolation:isolate;background:transparent;box-shadow:none
+}
+html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .seg186 .btn[aria-pressed=true]::before{
+ content:"";position:absolute;inset:0;z-index:-1;background:var(--surface);border-radius:9px;box-shadow:0 1px 3px #0003
+}
+@media(prefers-reduced-motion:no-preference){
+ html:is([data-design="modern"],[data-design="minimal"]):not([data-motion="off"]):not(.motion-tour116) .switch-track1216,
+ html:is([data-design="modern"],[data-design="minimal"]):not([data-motion="off"]):not(.motion-tour116) .switch-track1216::after{
+  transition:background-color 170ms ease-out,border-color 170ms ease-out,transform 190ms cubic-bezier(.2,.8,.25,1)
+ }
+ html:is([data-design="modern"],[data-design="minimal"]):not([data-motion="off"]):not(.motion-tour116) .setting-card174>summary::after{transition:transform 150ms ease-out}
+ html:is([data-design="modern"],[data-design="minimal"],[data-design="classic"]):not([data-motion="off"]):not(.motion-tour116) [data-slide-direction="next"]{--period-x1216:12px}
+ html:is([data-design="modern"],[data-design="minimal"],[data-design="classic"]):not([data-motion="off"]):not(.motion-tour116) [data-slide-direction="prev"]{--period-x1216:-12px}
+ html:is([data-design="modern"],[data-design="minimal"],[data-design="classic"]):not([data-motion="off"]):not(.motion-tour116) [data-period-slide="home"] :is(.dashboard-grid,.home-month-title101,.home-calendar .colored-calendar,.home-calendar .calendar-day-items),
+ html:is([data-design="modern"],[data-design="minimal"],[data-design="classic"]):not([data-motion="off"]):not(.motion-tour116) [data-period-slide="calendar"] :is(.month-display1214,.colored-calendar,.agenda186,.calendar-day-items),
+ html:is([data-design="modern"],[data-design="minimal"],[data-design="classic"]):not([data-motion="off"]):not(.motion-tour116) [data-period-slide="yearPay172"] :is(.pay-annual127,.pay-quarter-group127,.pay-other127){
+  animation:ff-slide-1216 210ms cubic-bezier(.2,.75,.2,1) backwards
+ }
+ html:is([data-design="modern"],[data-design="minimal"]):not([data-motion="off"]):not(.motion-tour116) [data-view-slide="next"] .seg186 .btn[aria-pressed=true]::before{--seg-x1216:-102%;animation:ff-seg-1216 190ms ease-out backwards}
+ html:is([data-design="modern"],[data-design="minimal"]):not([data-motion="off"]):not(.motion-tour116) [data-view-slide="prev"] .seg186 .btn[aria-pressed=true]::before{--seg-x1216:102%;animation:ff-seg-1216 190ms ease-out backwards}
+}
+@keyframes ff-slide-1216{from{transform:translateX(var(--period-x1216,0));opacity:.35}to{transform:translateX(0);opacity:1}}
+@keyframes ff-seg-1216{from{transform:translateX(var(--seg-x1216,0))}to{transform:translateX(0)}}
+@media(forced-colors:active){
+ html:is([data-design="modern"],[data-design="minimal"]) .switch-track1216{forced-color-adjust:none;background:Canvas;border-color:ButtonText}
+ html:is([data-design="modern"],[data-design="minimal"]) .switch-track1216::after{background:ButtonText}
+ html:is([data-design="modern"],[data-design="minimal"]) input[data-switch1216]:checked+.switch-track1216{background:Highlight;border-color:Highlight}
+ html:is([data-design="modern"],[data-design="minimal"]) input[data-switch1216]:checked+.switch-track1216::after{background:HighlightText}
+ html:is([data-design="modern"],[data-design="minimal"]) input[data-switch1216]:focus-visible+.switch-track1216{outline-color:Highlight}
+}

@@ -1,3 +1,8 @@
+1.12.16 – 02.01.2027
+- Richtungsabhängige Slide-Übergänge bei Monatswechseln auf Startseite, Kalender und Jahresabrechnung; Pfeile bleiben an derselben Stelle und Tastaturfokus erhalten. Ohne Ladeverzögerung.
+- Modern und Minimal: animierte Ein-/Aus-Schalter für ausgewählte binäre Einstellungen und Formularoptionen, beweglicher Monat/Agenda-Indikator, rotierende Aufklapp-Pfeile. Mehrfachauswahl und Aufgaben bleiben Checkboxen. Classic, XP und MP behalten die eigenständige Optik.
+- Animationen respektieren die App-Einstellung und die systemweite Bewegungsreduktion. Keine neuen Abhängigkeiten, Datenbank-, Konto- oder Berechnungsänderungen; Offline-Cache aktualisiert.
+
 1.12.15 – 02.01.2027
 - Statistik: kompakte Kennzahlen mit Lucide-Symbolen und Open-Props-basierter Gestaltung, ruhige Abschnitte und einheitliche Abstände.
 - Chart.js lokal integriert (4.6.5, MIT): responsive Säulen-, Linien- und Ringdiagramme mit exakten Werten, Touch-Details, datenneutralen leeren Ansichten und Fallback bei Ladefehlern.

@@ -1,5 +1,5 @@
 const root=document.querySelector('#app');
-const VERSION='1.12.15';
+const VERSION='1.12.16';
 let errorShown=false;
 function node(tag,text){const el=document.createElement(tag);if(text!=null)el.textContent=text;return el}
 function showStartError(message,error){
@@ -24,4 +24,4 @@ window.ffStartupError1126=showStartError;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(e=>console.warn('Offline-Serviceworker:',e));
 // Do not wait for service-worker activation before showing the app.
 const timer=setTimeout(()=>{if(!errorShown)showStartError('Der Start dauert ungewöhnlich lange. Prüfe deine Internetverbindung und ob alle Dateien der Version hochgeladen wurden.')},35000);
-import('./account-gate-11215.js').catch(e=>showStartError('Die App-Dateien konnten nicht vollständig geladen werden. Stelle sicher, dass alle Dateien der Version 1.12.15 am gleichen Ort liegen.',e)).finally(()=>clearTimeout(timer));
+import('./account-gate-11216.js').catch(e=>showStartError('Die App-Dateien konnten nicht vollständig geladen werden. Stelle sicher, dass alle Dateien der Version 1.12.16 am gleichen Ort liegen.',e)).finally(()=>clearTimeout(timer));
