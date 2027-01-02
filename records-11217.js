@@ -1,4 +1,4 @@
-import {parseDateUTC,dayOffset,dutyMinutes,inferredDutyEndDate} from './date-utils-11216.js';
+import {parseDateUTC,dayOffset,dutyMinutes,inferredDutyEndDate} from './date-utils-11217.js';
 export const COURSE_CATEGORY='__einsatzlog_course_184__';
 export function courseMinutes(c){const n=Number(c.hours);return c.status==='abgeschlossen'&&Number.isFinite(n)&&n>=0&&n<=10000?Math.round(n*60):0;}
 export function courseDays(c){const a=parseDateUTC(c.start),b=parseDateUTC(c.end||c.start);if(!a||!b||b<a)return 0;return Math.floor((b-a)/86400000)+1;}

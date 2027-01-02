@@ -1,4 +1,4 @@
-import {insightPeriods1122,generateInsights1122} from './insights-11216.js';
+import {insightPeriods1122,generateInsights1122} from './insights-11217.js';
 export function createInsights1122({esc,dateDE,statsPanel117,today,vehicleName,roleName,categoryName,mealMinutes,minutesOf,departmentVisible}){
  const periodText=p=>dateDE(p.start)+' – '+dateDE(p.end)+' ('+p.days+' Tage)';
  const actionFor=d=>d==='Einsätze'||d==='Fahrzeug & Position'?'editIncident':d==='Dienste'?'editDuty':'editMeal';

@@ -13,7 +13,7 @@
  --ease-out-3:cubic-bezier(0, 0, .3, 1);
  --ease-out-4:cubic-bezier(0, 0, .1, 1);
 }
-/* FF-Tracker 1.12.16 — shared, offline design layer.
+/* FF-Tracker 1.12.17 — shared, offline design layer.
    Existing component structure, route order, theme choices and density are retained. */
 :root {
   --ff-space:var(--size-3);--ff-gap:var(--size-2);
@@ -175,7 +175,7 @@ html:is([data-design="retroxp"],[data-design="mpfeuer"]) .nav-link174 small {fon
 html:is([data-design="retroxp"],[data-design="mpfeuer"]) .nav-link174 strong {font-weight:650;line-height:1.35}
 html:is([data-design="retroxp"],[data-design="mpfeuer"]) .note {line-height:1.5}
 
-/* 1.12.16 — content-first, compact FF-Tracker. Keep hit regions, reduce decorative chrome.
+/* 1.12.17 — content-first, compact FF-Tracker. Keep hit regions, reduce decorative chrome.
    Scope contemporary changes to Modern/Minimal; retain the distinct legacy themes. */
 .visually-hidden1214{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0}
 html[data-design]{scroll-padding-top:var(--ff-sticky-offset,calc(var(--safe-top103) + 145px))}
@@ -303,7 +303,7 @@ html:is([data-design="modern"],[data-design="minimal"]) .home-period-tools181>.b
 html:is([data-design="modern"],[data-design="minimal"]) .home-period-tools181 label input{margin-top:3px}
 @media (max-width:350px){:root .calendar-controls1214{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .setting-card174>summary{font-size:12px}html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .calendar-controls1214 .calendar-tools182 .btn.alt:not(.danger){font-size:10px}}
 
-/* 1.12.16 — statistics only. Layout follows each theme; data and calculations are unchanged. */
+/* 1.12.17 — statistics only. Layout follows each theme; data and calculations are unchanged. */
 :root .stats-content181{gap:9px;min-width:0}
 :root .stats-toolbar1211{gap:7px;padding:8px 10px;margin:6px 0 10px}
 :root .stats-toolbar1211 .stats-period1211{padding-top:5px}
@@ -410,7 +410,7 @@ html:is([data-design="modern"],[data-design="minimal"]):not(.compact172) .stats-
 @container (min-width:620px){:root .stats-activity1215 .stats-panel-body117{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}:root .stats-activity1215 .chart-sub118+.chart-sub118{border-top:0;border-left:1px solid var(--line);padding-left:12px}:root .stats-activity1215 .chart-sub118:only-child{grid-column:1/-1}}
 @media (min-width:700px) and (max-width:999px){:root .stats-toolbar1211{grid-template-columns:1fr;gap:7px}:root .stats-toolbar1211 .stats-period1211{border-top:1px solid var(--line);padding-top:5px}:root .stats-content181 .stats-grid:has(>.stats-kpi1215){grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* 1.12.16 · direction-aware microinteractions, no layout change or dependency. */
+/* 1.12.17 · direction-aware microinteractions, no layout change or dependency. */
 .switch-track1216{display:none}
 html:is([data-design="modern"],[data-design="minimal"]) label:has(>input[data-switch1216]){
  position:relative;display:flex!important;align-items:center;gap:12px;min-height:44px;cursor:pointer
@@ -470,3 +470,44 @@ html:is([data-design="modern"],[data-design="minimal"]) .calendar-widget .seg186
  html:is([data-design="modern"],[data-design="minimal"]) input[data-switch1216]:checked+.switch-track1216::after{background:HighlightText}
  html:is([data-design="modern"],[data-design="minimal"]) input[data-switch1216]:focus-visible+.switch-track1216{outline-color:Highlight}
 }
+
+/* 1.12.17 · Quiet, responsive motion. One original navigation, not a second menu. */
+html:is([data-design="modern"],[data-design="minimal"]) .top-nav174.has-marker1217{position:relative;isolation:isolate}
+html:is([data-design="modern"],[data-design="minimal"]) .top-nav174.has-marker1217 button{position:relative;z-index:1;background:transparent;border-color:transparent}
+html:is([data-design="modern"],[data-design="minimal"]) .top-nav174.has-marker1217 button[aria-current=page]{background:transparent;box-shadow:none;color:var(--accent)}
+.nav-marker1217{position:absolute;display:block;pointer-events:none;z-index:0;background:var(--surface-alt);border:1px solid var(--line);border-radius:11px;transform-origin:left center}
+html[data-design="minimal"] .nav-marker1217{border-radius:8px}
+html:is([data-design="modern"],[data-design="minimal"]) .toast.success1217{display:flex;align-items:center;gap:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 24px #0003}
+.success-icon1217{height:23px;width:23px;flex:0 0 23px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:750}
+@media (max-width:599px) and (min-height:420px) {
+ html:is([data-design="modern"],[data-design="minimal"]):not(.motion-tour116) .nav-shell182 .top-nav174{
+  position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:14;
+  padding:4px;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:19px;
+  box-shadow:0 6px 24px #0003;margin:0;
+ }
+ @supports (backdrop-filter:blur(16px)){
+  html:is([data-design="modern"],[data-design="minimal"]):not(.motion-tour116) .nav-shell182 .top-nav174{background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px) saturate(115%)}
+ }
+ html:is([data-design="modern"],[data-design="minimal"]):not(.motion-tour116) .top-nav174 button{min-height:49px;gap:3px;line-height:1.15;border-radius:14px}
+ html:is([data-design="modern"],[data-design="minimal"]):not(.motion-tour116) .nav-marker1217{border-radius:14px}
+ html[data-design="minimal"]:not(.motion-tour116) .nav-shell182 .top-nav174{border-radius:14px}
+ html:is([data-design="modern"],[data-design="minimal"]):not(.motion-tour116):has(.top-nav174) .shell{padding-bottom:calc(var(--dock-height1217,64px) + 28px + env(safe-area-inset-bottom,0px))}
+ html:is([data-design="modern"],[data-design="minimal"]):not(.motion-tour116):has(.top-nav174){scroll-padding-bottom:calc(var(--dock-height1217,64px) + 18px + env(safe-area-inset-bottom,0px))}
+ html:is([data-design="modern"],[data-design="minimal"]):not(.motion-tour116):has(.top-nav174) .toast{bottom:calc(var(--dock-height1217,64px) + 20px + env(safe-area-inset-bottom,0px))}
+ /* The keyboard must never compete with the dock for the last form controls. */
+ html:is([data-design="modern"],[data-design="minimal"])[data-keyboard1217]:not(.motion-tour116) .top-nav174{visibility:hidden;pointer-events:none}
+
+}
+@media(prefers-reduced-motion:no-preference){
+ html:is([data-design="modern"],[data-design="minimal"]):not([data-motion="off"]):not(.motion-tour116) :is(.btn,.top-nav174 button,.header-settings,.nav-link174):not(:disabled){transition:transform 130ms cubic-bezier(.22,.75,.22,1),color 170ms ease-out,background-color 170ms ease-out,border-color 170ms ease-out}
+ html:is([data-design="modern"],[data-design="minimal"]):not([data-motion="off"]):not(.motion-tour116) :is(.btn,.top-nav174 button,.header-settings,.nav-link174):not(:disabled):active{transform:scale(.975);opacity:1}
+ html:is([data-design="modern"],[data-design="minimal"]):not([data-motion="off"]) .success-icon1217{animation:ff-success1217 220ms cubic-bezier(.22,.75,.22,1) both}
+ /* Only actual pending, disabled submit buttons show progress, after 360ms. No minimum wait. */
+ html:is([data-design="modern"],[data-design="minimal"]):not([data-motion="off"]) form:is([data-busy192],[data-saving184="yes"],[data-saving185="yes"]) button:is([type=submit],:not([type])):disabled::after{
+  content:"";display:inline-block;width:12px;height:12px;box-sizing:border-box;margin-inline-start:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;visibility:hidden;
+  animation:ff-pending1217 1s linear 360ms infinite;
+ }
+}
+@keyframes ff-success1217{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes ff-pending1217{from{visibility:visible;transform:rotate(0)}to{visibility:visible;transform:rotate(360deg)}}
+@media print{.nav-marker1217,.success-icon1217{display:none!important}}

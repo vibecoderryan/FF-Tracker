@@ -1,30 +1,30 @@
-import {compactChart1215,clearStatsCharts1215,mountStatsCharts1215} from './stats-charts-11216.js';
-import {uiIcon11213} from './ui-icons-11216.js';
-import {rolePrefix125,paymentPrefix125,records125,cleanPayment125,editRole125,dueDates125,overview125} from './function-pay-11216.js';
-import {rolePayHTML125} from './function-pay-ui-11216.js';
-import {normalizeStatsProfile1123,saveStatsProfile1123,createStatsSession1123} from './stats-profiles-11216.js';
-import {createStatsProfileUI1123} from './stats-profiles-ui-11216.js';
-import {createInsights1122} from './insights-ui-11216.js';
-import {createMealAnalysis1121} from './meal-analysis-ui-11216.js';
-import {createAnalysis1120} from './analysis-ui-11216.js';
-import {receiptCost,personalBalance,reimbursementSummary,buildReimbursement,reimbursementConflict} from './reimbursements-11216.js';
-import {backupMode1111,backupModes1111,nextDay1111,reminderState1111} from './reminders-11216.js';
-import {applyTheme187} from './theme-11216.js';
-import {activityScale187,activityMonths187} from './activity-11216.js';
-import {monthSummary,compareSummary,checkRecords,accountExport,visibleKinds} from './quality-11216.js';
-import {accountPolicy181} from './local-accounts-11216.js';
-import {metrics185,readWidget,writeWidget,clearWidget,widgetHTML,validMetrics} from './widgets-11216.js';
-import {COURSE_CATEGORY,courseMinutes,courseDays,courseVisible,dutyFitsCourse,courseCredits,courseRows,paymentsOf,paymentTotal,payoutStatus,paymentStateLabel} from './records-11216.js';
-import {currentWorkspace} from './workspace-11216.js';
-import {calendarIcons,iconGroups,defaultCalendarIcon,validCalendarIcon,resolveCalendarIcon,iconLabel,iconSvg,iconInk,findCalendarIcons} from './calendar-icons-11216.js';
-import {PARTIAL_FORMAT,groups129,selectedBackup129,backupSize129,backupYears129} from './backup-tools-11216.js';
-import {tables,all,put,remove,uid,backup,restore,mergeBackup,previewBackup,validateBackup,changeClothing,recover,saveReimbursement1113} from './store-11216.js';
-import {makeReport as generatePdf188} from './pdf-11216.js';
-import {getRates,incidentCents,dutyCents,dutyCompensation,newDutyPay,parseEuros,eurosText,newIncidentPay,incidentTariffLabel} from './compensation-11216.js';
-import {today,quarter,money,dateDE,duration,hours,incidentStats,avgPerWeek,csv} from './logic-11216.js';
-import {validDay,cleanJudging,judgingTotals} from './judging-11216.js';
-import {crewTypes,isStandby,incidentVehicleLabel,cleanAsue,asueDescription,asueTotals} from './asue-11216.js';
-import {parseDateUTC,dayOffset,inferredDutyEndDate,dutyMinutes,dutyOverlapsDate,weekdayCounts,weeklyCounts} from './date-utils-11216.js';
+import {compactChart1215,clearStatsCharts1215,mountStatsCharts1215} from './stats-charts-11217.js';
+import {uiIcon11213} from './ui-icons-11217.js';
+import {rolePrefix125,paymentPrefix125,records125,cleanPayment125,editRole125,dueDates125,overview125} from './function-pay-11217.js';
+import {rolePayHTML125} from './function-pay-ui-11217.js';
+import {normalizeStatsProfile1123,saveStatsProfile1123,createStatsSession1123} from './stats-profiles-11217.js';
+import {createStatsProfileUI1123} from './stats-profiles-ui-11217.js';
+import {createInsights1122} from './insights-ui-11217.js';
+import {createMealAnalysis1121} from './meal-analysis-ui-11217.js';
+import {createAnalysis1120} from './analysis-ui-11217.js';
+import {receiptCost,personalBalance,reimbursementSummary,buildReimbursement,reimbursementConflict} from './reimbursements-11217.js';
+import {backupMode1111,backupModes1111,nextDay1111,reminderState1111} from './reminders-11217.js';
+import {applyTheme187} from './theme-11217.js';
+import {activityScale187,activityMonths187} from './activity-11217.js';
+import {monthSummary,compareSummary,checkRecords,accountExport,visibleKinds} from './quality-11217.js';
+import {accountPolicy181} from './local-accounts-11217.js';
+import {metrics185,readWidget,writeWidget,clearWidget,widgetHTML,validMetrics} from './widgets-11217.js';
+import {COURSE_CATEGORY,courseMinutes,courseDays,courseVisible,dutyFitsCourse,courseCredits,courseRows,paymentsOf,paymentTotal,payoutStatus,paymentStateLabel} from './records-11217.js';
+import {currentWorkspace} from './workspace-11217.js';
+import {calendarIcons,iconGroups,defaultCalendarIcon,validCalendarIcon,resolveCalendarIcon,iconLabel,iconSvg,iconInk,findCalendarIcons} from './calendar-icons-11217.js';
+import {PARTIAL_FORMAT,groups129,selectedBackup129,backupSize129,backupYears129} from './backup-tools-11217.js';
+import {tables,all,put,remove,uid,backup,restore,mergeBackup,previewBackup,validateBackup,changeClothing,recover,saveReimbursement1113} from './store-11217.js';
+import {makeReport as generatePdf188} from './pdf-11217.js';
+import {getRates,incidentCents,dutyCents,dutyCompensation,newDutyPay,parseEuros,eurosText,newIncidentPay,incidentTariffLabel} from './compensation-11217.js';
+import {today,quarter,money,dateDE,duration,hours,incidentStats,avgPerWeek,csv} from './logic-11217.js';
+import {validDay,cleanJudging,judgingTotals} from './judging-11217.js';
+import {crewTypes,isStandby,incidentVehicleLabel,cleanAsue,asueDescription,asueTotals} from './asue-11217.js';
+import {parseDateUTC,dayOffset,inferredDutyEndDate,dutyMinutes,dutyOverlapsDate,weekdayCounts,weeklyCounts} from './date-utils-11217.js';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rates=()=>getRates(state.data.preferences||[]);
 const sumIncident=rows=>rows.reduce((n,x)=>n+incidentCents(x),0);
@@ -55,7 +55,7 @@ function payFields(entry={}){const mode=entry.compensationMode||'none';return `<
 
 const state={dutyListYear1210:'all',dutyLimit1210:60,listStats1210:null,incidentListYear129:'all',incidentLimit129:60,stack:[],page:'home',year:new Date().getFullYear(),month:new Date().getMonth(),day:today(),query:'',filter:'all',chartYear:new Date().getFullYear(),chartQuarter:'all',chartType:'columns',division:'EA',menuGroup:null,data:{},editMealId:null,editReimbursementId:null,mealStatsKind:'thursday',mealReportKind:'all',cateringYear:new Date().getFullYear(),cateringQuarter:'all',globalQuery:'',globalFilter:'all',editAwardId:null,editCompetitionId:null,fameDivision:'all',editJudgingId:null,judgingFilter:'all',judgingYear:'all',judgingFormat:'all',judgingSort:'newest',fameKind:'all',fameOrder:'newest',menuSection:0,mealPeriod:'year',mealMonth:String(new Date().getMonth()+1),mealStart:new Date().getFullYear()+'-01-01',mealEnd:today(),mealPdfDetail:'short',generalPeriod:'year',generalYear:new Date().getFullYear(),generalQuarter:'all',generalMonth:String(new Date().getMonth()+1),generalStart:new Date().getFullYear()+'-01-01',generalEnd:today(),pendingBackup:null,pendingBackupSummary:null,generalPdfDetail:'short',editIncidentId:null,dutyCategoryFilter:'all',incidentRoleFilter:'all',incidentVehicleFilter:'all',editVehicleId:null,reportTarget:'general',reportPreset:'standard',reportCharts:{keywords:true,roles:false,vehicles:true,duty:false,mealSplit:true,mealBalances:false},reportItems:{summary:true,details:false,charts:true,money:true,positions:true,vehicles:true,categories:true,asue:false},pdfPending:null,loading:false,homeCalendarMonth:new Date().getMonth(),homeCalendarYear:new Date().getFullYear(),homeSelectedDay:today(),weekdayKeyword:'all'};
 async function refresh(){const rows=await Promise.all(tables.map(t=>all(t)));tables.forEach((t,i)=>state.data[t]=rows[i]);const expired=state.data.trash.filter(x=>Date.now()-x.deletedAt>=30*86400000);for(const x of expired)await remove('trash',x.id);if(expired.length)state.data.trash=await all('trash');updateWidget185();render()}
-function notify(s){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=String(s);d.setAttribute('aria-live','polite');document.body.append(d);setTimeout(()=>d.remove(),Math.min(7000,Math.max(2400,String(s).length*65)))}
+function notify(s){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');const message=String(s);d.textContent=message;if(modern1217()&&/^(?:GESPEICHERT|(?:Eintrag|Einsatz|Dienst|LEHRGANG|FAHRZEUG|POSITION|VERPFLEGUNG|EINSTELLUNGEN|ABRECHNUNG|Funktion|Zahlung|Darstellung|Kalenderdarstellung|Statistikprofil|Filter|Wappen|Rückgabe|Menü-Reihenfolge|Eigene Vorlage|AUSGABE|TAUSCH|JF-TERMIN|AUSZEICHNUNG|WETTKAMPF) (?:gespeichert|aktualisiert))$/i.test(message)){d.classList.add('success1217');const icon=document.createElement('span');icon.className='success-icon1217';icon.setAttribute('aria-hidden','true');icon.textContent='✓';d.prepend(icon)}d.setAttribute('aria-live','polite');document.body.append(d);setTimeout(()=>d.remove(),Math.min(7000,Math.max(2400,String(s).length*65)))}
 function field(label,name,type='text',value='',extra=''){return `<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${extra} ${extra.includes('data-optional')?'':'required'}></label>`}
 function select(label,name,opts){return `<label>${label}<select name="${name}">${opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`}
 function btn(text,action,id='',cls='small alt'){return `<button type="button" class="btn ${cls}" data-action="${action}" data-id="${esc(id)}">${text}</button>`}
@@ -547,8 +547,90 @@ function syncStickyOffset1214(){
  stickyObserver1214?.disconnect();update();if('ResizeObserver' in window){stickyObserver1214=new ResizeObserver(update);stickyObserver1214.observe(shell)}
 }
 
+// UI-only motion; no data or navigation-state changes.
+function modern1217(){return ['modern','minimal'].includes(document.documentElement.dataset.design)}
+function motion1217(){return modern1217()&&document.documentElement.dataset.motion!=='off'&&!document.documentElement.classList.contains('motion-tour116')&&!matchMedia('(prefers-reduced-motion: reduce)').matches}
+const easing1217='cubic-bezier(.22,.75,.22,1)';
+let navObserver1217=null;
+function navSnapshot1217(){
+ const nav=document.querySelector('.top-nav174');if(!nav)return null;
+ const marker=nav.querySelector('.nav-marker1217'),active=nav.querySelector('button[aria-current=page]');
+ const focused=nav.contains(document.activeElement)?document.activeElement?.dataset.page:null;
+ return {key:active?.dataset.page,rect:(marker||active)?.getBoundingClientRect(),width:nav.getBoundingClientRect().width,keys:[...nav.querySelectorAll('button[data-page]')].map(b=>b.dataset.page).join('|'),design:document.documentElement.dataset.design,focused};
+}
+function syncNav1217(previous=null){
+ navObserver1217?.disconnect();const nav=document.querySelector('.top-nav174');if(!nav)return;
+ const root=document.documentElement;
+ const update=()=>{
+  if(!nav.isConnected)return;
+  const active=nav.querySelector('button[aria-current=page]');
+  let marker=nav.querySelector('.nav-marker1217');
+  if(!modern1217()||!active){marker?.remove();nav.classList.remove('has-marker1217');return}
+  if(!marker){marker=document.createElement('span');marker.className='nav-marker1217';marker.setAttribute('aria-hidden','true');nav.append(marker)}
+  nav.classList.add('has-marker1217');
+  const box=nav.getBoundingClientRect(),r=active.getBoundingClientRect();
+  if(box.width===0||r.width===0)return;
+  const w=Math.round(r.width),h=Math.round(r.height);
+  marker.style.left=(r.left-box.left-nav.clientLeft)+'px';marker.style.top=(r.top-box.top-nav.clientTop)+'px';
+  marker.style.width=w+'px';marker.style.height=h+'px';
+  root.style.setProperty('--dock-height1217',Math.ceil(box.height)+'px');
+ };
+ update();
+ const mark=nav.querySelector('.nav-marker1217'),active=nav.querySelector('button[aria-current=page]');
+ if(mark&&active&&motion1217()&&previous?.rect&&previous.key!==active.dataset.page&&previous.design===root.dataset.design&&previous.keys===[...nav.querySelectorAll('button[data-page]')].map(b=>b.dataset.page).join('|')){
+  const now=mark.getBoundingClientRect(),dx=previous.rect.left-now.left,dy=previous.rect.top-now.top;
+  if(now.width>0&&previous.rect.width>0&&Math.abs(previous.width-nav.getBoundingClientRect().width)<2&&Math.abs(dy)<5&&Math.abs(dx)<nav.getBoundingClientRect().width){
+   mark.animate([{transform:'translateX('+dx+'px) scaleX('+previous.rect.width/now.width+')'},{transform:'translateX(0) scaleX(1)'}],{duration:245,easing:easing1217});
+  }
+ }
+ if(previous?.focused){
+  [...nav.querySelectorAll('button[data-page]')].find(b=>b.dataset.page===previous.focused)?.focus({preventScroll:true});
+ }
+ if('ResizeObserver' in window){navObserver1217=new ResizeObserver(update);navObserver1217.observe(nav)}
+}
+const detailMotion1217=new WeakMap();
+function animateDetail1217(d){
+ const summary=d.querySelector(':scope > summary');if(!summary)return;
+ const running=detailMotion1217.get(d),closing=running?running.opening:d.open;
+ const from=d.getBoundingClientRect().height;
+ if(running){running.height.cancel();running.content.forEach(a=>a.cancel());detailMotion1217.delete(d)}
+ d.classList.remove('ux-open125');delete d.dataset.closing1217;
+ const content=[...d.children].filter(x=>x!==summary);
+ // Measure native open/closed geometry; no content cloning, no state loss.
+ d.open=!closing;const to=d.getBoundingClientRect().height;
+ if(Math.abs(to-from)<1){d.open=!closing;return}
+ if(closing){d.open=true;d.dataset.closing1217='1'}
+ const height=d.animate([{height:from+'px',overflow:'hidden'},{height:to+'px',overflow:'hidden'}],{duration:closing?245:295,easing:easing1217,fill:'both'});
+ const fades=content.map(el=>el.animate(closing?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{duration:closing?115:185,delay:closing?0:70,easing:'ease-out',fill:'both'}));
+ const record={height,content:fades,opening:!closing};detailMotion1217.set(d,record);
+ const finalize=()=>{if(detailMotion1217.get(d)!==record)return;detailMotion1217.delete(d);d.open=!closing;delete d.dataset.closing1217;height.cancel();fades.forEach(a=>a.cancel())};
+ height.onfinish=finalize;
+}
+// Preserve the same scroll geometry through input blur and the following click.
+// Otherwise the dock can reappear under a submit button between pointerdown and click.
+const textInput1217='input:not([type=checkbox],[type=radio],[type=color],[type=file],[type=button],[type=submit]),textarea,select';
+let keyboardTimer1217;
+function syncKeyboard1217(){
+ const editing=document.activeElement?.matches?.(textInput1217);
+ const reducedViewport=window.visualViewport&&window.visualViewport.height<window.innerHeight*.76;
+ clearTimeout(keyboardTimer1217);
+ if(editing||reducedViewport)document.documentElement.dataset.keyboard1217='1';
+ else keyboardTimer1217=setTimeout(()=>{if(!document.activeElement?.matches?.(textInput1217)&&(!window.visualViewport||window.visualViewport.height>=window.innerHeight*.76))delete document.documentElement.dataset.keyboard1217},260);
+}
+document.addEventListener('focusin',syncKeyboard1217);
+document.addEventListener('focusout',()=>setTimeout(syncKeyboard1217,0));
+window.visualViewport?.addEventListener('resize',syncKeyboard1217);
+// A system motion change during an in-flight transition resolves immediately.
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',e=>{
+ if(!e.matches)return;
+ document.querySelectorAll('.nav-marker1217').forEach(m=>m.getAnimations().forEach(a=>a.cancel()));
+ document.querySelectorAll('details.setting-card174').forEach(d=>{
+  const r=detailMotion1217.get(d);if(!r)return;
+  detailMotion1217.delete(d);d.open=r.opening;delete d.dataset.closing1217;r.height.cancel();r.content.forEach(a=>a.cancel());
+ });
+});
 let tourActive1114=false,tourDemoProfile1114=null;
-function render(){if(!tourActive1114)persistDrafts103();if(!departmentVisible(state.page)||(state.page==='clothing'&&!departmentVisible(state.division==='JF'?'clothingJF':'clothingEA')))state.page='home';const opened=renderedPage174===state.page?[...document.querySelectorAll('details[data-keep174][open]')].map(x=>x.dataset.keep174):[];const month116=state.homeCalendarYear+'-'+state.homeCalendarMonth;const pageChanged116=renderedPage174!==state.page;const currentPeriod1216=periodStamp1216();const periodDirection1216=!pageChanged116&&currentPeriod1216!==null&&lastPeriod1216!==null?Math.sign(currentPeriod1216-lastPeriod1216):0;lastPeriod1216=currentPeriod1216;const previousView1216=!pageChanged116&&state.page==='calendar'?document.querySelector('.seg186 button[aria-pressed=true]')?.dataset.id:null;const periodFocus=pageChanged116?null:periodFocus1216();if(state.page==='stats'&&!tourActive1114){state.statsTab181=statsSession1123.enter(currentWorkspace().id,statsProfileConfig1123(),state.statsTab181,pageChanged116&&!state.restoreStats125);if(state.listStats1210&&statTabs191().some(([key])=>key===state.listStats1210))state.statsTab181=state.listStats1210;}state.listStats1210=null;state.restoreStats125=false;const monthChanged116=!pageChanged116&&state.page==='home'&&renderedMonth116!==month116;renderedPage174=state.page;renderedMonth116=month116;document.documentElement.classList.toggle('motion-tour116',tourActive1114);applyTheme174();const content=areaTools181(state.page,pages[state.page]());const shellStart125=`<div class="shell" style="${getCalendarKinds().map(([k])=>`--cal-${esc(k)}:${calendarColor(k)}`).join(';')}"><div class="nav-shell182"><header><button class="brand brand174" data-page="home" data-root183 aria-label="Startseite"><img class="brand-icon" src="./icon.svg" alt=""> FF-Tracker</button><button class="header-settings" data-page="settings" data-root183 aria-label="Einstellungen">${uiIcon11213('gear')||iconSvg('gear')} <span>Einstellungen</span></button></header>${topNav174()}</div><div class="app-layout">${sidebar()}<div class="app-main">${breadCrumbs()}`;
+function render(){if(!tourActive1114)persistDrafts103();if(!departmentVisible(state.page)||(state.page==='clothing'&&!departmentVisible(state.division==='JF'?'clothingJF':'clothingEA')))state.page='home';const priorNav1217=navSnapshot1217();const opened=renderedPage174===state.page?[...document.querySelectorAll('details[data-keep174][open]:not([data-closing1217])')].map(x=>x.dataset.keep174):[];const month116=state.homeCalendarYear+'-'+state.homeCalendarMonth;const pageChanged116=renderedPage174!==state.page;const currentPeriod1216=periodStamp1216();const periodDirection1216=!pageChanged116&&currentPeriod1216!==null&&lastPeriod1216!==null?Math.sign(currentPeriod1216-lastPeriod1216):0;lastPeriod1216=currentPeriod1216;const previousView1216=!pageChanged116&&state.page==='calendar'?document.querySelector('.seg186 button[aria-pressed=true]')?.dataset.id:null;const periodFocus=pageChanged116?null:periodFocus1216();if(state.page==='stats'&&!tourActive1114){state.statsTab181=statsSession1123.enter(currentWorkspace().id,statsProfileConfig1123(),state.statsTab181,pageChanged116&&!state.restoreStats125);if(state.listStats1210&&statTabs191().some(([key])=>key===state.listStats1210))state.statsTab181=state.listStats1210;}state.listStats1210=null;state.restoreStats125=false;const monthChanged116=!pageChanged116&&state.page==='home'&&renderedMonth116!==month116;renderedPage174=state.page;renderedMonth116=month116;document.documentElement.classList.toggle('motion-tour116',tourActive1114);applyTheme174();const content=areaTools181(state.page,pages[state.page]());const shellStart125=`<div class="shell" style="${getCalendarKinds().map(([k])=>`--cal-${esc(k)}:${calendarColor(k)}`).join(';')}"><div class="nav-shell182"><header><button class="brand brand174" data-page="home" data-root183 aria-label="Startseite"><img class="brand-icon" src="./icon.svg" alt=""> FF-Tracker</button><button class="header-settings" data-page="settings" data-root183 aria-label="Einstellungen">${uiIcon11213('gear')||iconSvg('gear')} <span>Einstellungen</span></button></header>${topNav174()}</div><div class="app-layout">${sidebar()}<div class="app-main">${breadCrumbs()}`;
 const mainClass125='page-transition'+(!tourActive1114&&pageChanged116?(state.backMotion125?' motion-back125':' motion-enter116'):'')+(!tourActive1114&&monthChanged116?' motion-month116':'');
 state.backMotion125=false;
 const statSwitch125=state.statSwitch125;state.statSwitch125=false;
@@ -559,7 +641,7 @@ clearStatsCharts1215();$('#app').innerHTML=shellStart125+`<main class="${mainCla
 if(!tourActive1114&&periodDirection1216){periodHost1216.dataset.periodSlide=state.page;periodHost1216.dataset.slideDirection=periodDirection1216>0?'next':'prev'}
 const activeView1216=periodHost1216.querySelector('.seg186 button[aria-pressed=true]')?.dataset.id;
 if(!tourActive1114&&previousView1216&&activeView1216&&previousView1216!==activeView1216){periodHost1216.dataset.viewSlide=activeView1216==='agenda'?'next':'prev'}
-syncSwitchRoles1216();restorePeriodFocus1216(periodFocus);syncStickyOffset1214();mountStatsCharts1215($('#app'));if(statSwitch125&&!tourActive1114)$('#mainContent174')?.classList.add('motion-stats125');document.querySelectorAll('#app [data-page]').forEach(x=>{if(!departmentVisible(x.dataset.page))x.remove()});if(state.page==='catering')mealPreview();if(state.page==='mealReimbursements')reimbursementPreview1113();if(['duties','dutyEdit182'].includes(state.page))updateDutyEndForm(document.querySelector('form[data-form="duty"]'));if(state.page==='competitions')toggleJFRole();if(state.page==='settingsStorage129')showOriginStorage129();if(state.page==='settingsAppearance')previewTheme174();if(state.page==='settingsOrder')drawOrder174();if(state.page==='security181')loadSecurity181();for(const key of opened){const target=[...document.querySelectorAll('details[data-keep174]')].find(x=>x.dataset.keep174===key);if(target)target.open=true}document.documentElement.classList.toggle('compact172',!['retroxp','mpfeuer'].includes(document.documentElement.dataset.design)&&!!pref('v172-ui','compact',false));baselineForms191();const reminderHost=$('#periodReminders1111');if(reminderHost)reminderHost.dataset.last1111=periodReminders1111();}
+syncSwitchRoles1216();restorePeriodFocus1216(periodFocus);syncStickyOffset1214();syncNav1217(priorNav1217);mountStatsCharts1215($('#app'));if(statSwitch125&&!tourActive1114)$('#mainContent174')?.classList.add('motion-stats125');document.querySelectorAll('#app [data-page]').forEach(x=>{if(!departmentVisible(x.dataset.page))x.remove()});if(state.page==='catering')mealPreview();if(state.page==='mealReimbursements')reimbursementPreview1113();if(['duties','dutyEdit182'].includes(state.page))updateDutyEndForm(document.querySelector('form[data-form="duty"]'));if(state.page==='competitions')toggleJFRole();if(state.page==='settingsStorage129')showOriginStorage129();if(state.page==='settingsAppearance')previewTheme174();if(state.page==='settingsOrder')drawOrder174();if(state.page==='security181')loadSecurity181();for(const key of opened){const target=[...document.querySelectorAll('details[data-keep174]')].find(x=>x.dataset.keep174===key);if(target)target.open=true}document.documentElement.classList.toggle('compact172',!['retroxp','mpfeuer'].includes(document.documentElement.dataset.design)&&!!pref('v172-ui','compact',false));baselineForms191();const reminderHost=$('#periodReminders1111');if(reminderHost)reminderHost.dataset.last1111=periodReminders1111();}
 
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000)}
 async function action(name,id,element){if(name==='listStats1210'){if(!['incidents','duties'].includes(id)||!statTabs191().some(([key])=>key===id)||!await guardNavigation191())return;state.listStats1210=id;navigate('stats');return}if(name==='moreDuties1210'){state.dutyLimit1210+=60;render();return}if(name==='quickKeyword129')return quickKeyword129();if(name==='moreIncidents129'){state.incidentLimit129+=60;render();return}if(name==='downloadPartial129')return downloadPartial129(element);if(name==='toggleBackupSelection129'){const boxes=[...document.querySelectorAll('#selectBackup129 input[name=backupGroup129]')],select=!boxes.every(x=>x.checked);boxes.forEach(x=>x.checked=select);if(element)element.textContent=select?'Auswahl aufheben':'Alle auswählen';return}if(name==='yearPayShift127'){if(state.page!=='yearPay172'||!['-1','1'].includes(String(id))||!await guardNavigation191())return;const y=Number(state.generalYear)+Number(id);if(y>=1900&&y<=2200){periodChange('generalYear',String(y));render()}return}if(name.startsWith('role')&&name.endsWith('125'))return roleAction125(name,id);if(name.startsWith('analysis')&&name.endsWith('1120')){if(analysis1120.action(name,id,detail191))render();return}if(['dismissBackup128','openAnnual1111','snoozeAnnual1111','doneAnnual1111'].includes(name))return reminderAction1111(name,id);if(['duplicateProfile1110','deleteProfile1110'].includes(name))return profileAction1110(name);if(name==='bookMode110'){state.book110=id==='book';render();return}if(['saveFilter110','applyFilter110','deleteFilter110'].includes(name))return filterAction110(name,id);if(name==='detail191'){const at=id.indexOf(':');return detail191(id.slice(0,at),id.slice(at+1))}if(name.endsWith('186'))return action186(name,id,element);if(name==='editClothing185')return editClothing185(id);if(name.endsWith('184new'))return action184new(name,id,element);if(name==='statsTab181'){if(statTabs191().some(([k])=>k===id)){if(state.statsTab181!==id){state.statsTab181=id;state.statSwitch125=true;render()}}return}if(name==='clearWidget185'){if(await confirm191('Geräte-Widgets entfernen? Deine eigentlichen Daten bleiben erhalten.')){try{clearWidget();render();notify('Widgets entfernt')}catch(e){notify(e.message)}}return}const data=state.data;if(['editPayment184','deletePayment184'].includes(name))return payoutAction184(name,id);if(name==='editCourse184'){editCourse184=id;navigate('courses');render();document.querySelector('form[data-form=course]')?.scrollIntoView({block:'start'});return}if(name==='cancelCourse184'){editCourse184=null;render();return}if(name==='editIcon183'){if(!getCalendarKinds().some(([k])=>k===id))return;navigate('settingsCalendarIcons');iconKind175=id;render();return}if(name.startsWith('ux175'))return iconAction175(name,id,element);if(name.startsWith('ux174'))return action174(name,id,element);if(name.startsWith('v172'))return action172(name,id,element);if(name.startsWith('v17'))return newAction(name,id);
@@ -1056,7 +1138,7 @@ const modes174=[['dark','Dunkel'],['light','Hell'],['system','System']];
 function designSettings174(){return {design:pref('v174-theme','design','classic'),mode:pref('v174-theme','mode','dark'),desktopMode:pref('v174-theme','desktopMode','light'),accent:accent(),compact:P172('compact',false),motion:pref('v174-theme','motion',true)!==false}}
 function settingsAppearance(){const a=designSettings174();return `<h1>Darstellung</h1><p class="note">Vorschau live · Änderungen erst nach Speichern dauerhaft.</p><form id="appearance174" class="setting-form174"><fieldset><legend>Stil</legend><div class="design-choices174">${designs174.map(([k,l,d])=>`<label class="design-choice174"><input type="radio" name="design" value="${k}" ${a.design===k?'checked':''}><span class="mini-design174 ${k}"><i></i><i></i><i></i></span><strong>${l}</strong><small>${d}</small></label>`).join('')}</div></fieldset><fieldset class="desktop-mode128"><legend>Helligkeit</legend><div class="choice-row174">${modes174.map(([k,l])=>`<label class="favorite-option"><input type="radio" name="desktopMode" value="${k}" ${a.desktopMode===k?'checked':''}>${l}</label>`).join('')}</div></fieldset><div class="custom-theme101" data-custom-theme101><fieldset><legend>Helligkeit</legend><div class="choice-row174">${modes174.map(([k,l])=>`<label class="favorite-option"><input type="radio" name="mode" value="${k}" ${a.mode===k?'checked':''}>${l}</label>`).join('')}</div></fieldset><div class="spaced"><label for="accent174">Akzentfarbe</label><input type="color" id="accent174" name="accent" value="${a.accent}"></div><button type="button" class="btn alt" data-action="ux174DefaultAccent">Standard-Neongelb</button><label class="favorite-option"><input data-switch1216 type="checkbox" name="compact" ${a.compact?'checked':''}><span class="switch-track1216" aria-hidden="true"></span><span class="switch-text1216">Kompakte Abstände</span></label></div><p class="xp-theme-note101">Fest abgestimmte Akzentfarben. Hell, Dunkel und System sind wählbar.</p><fieldset><legend>Animationen</legend><label class="favorite-option"><input data-switch1216 type="checkbox" name="motion" ${a.motion?'checked':''}><span class="switch-track1216" aria-hidden="true"></span><span class="switch-text1216">Dezente UI-Animationen</span></label><p class="note">Sanfte Seitenwechsel, Rückmeldung beim Antippen und Öffnen von Dialogen. „Bewegung reduzieren“ des Geräts hat Vorrang.</p></fieldset><div class="theme-preview174" id="themePreview174"><div class="micro">Vorschau · Beispieldaten</div><div class="grid"><div class="panel"><div class="micro">Einsätze</div><div class="metric">12</div></div><div class="panel"><div class="micro">Dienststunden</div><div class="metric">24 h</div></div></div><span class="btn preview-button174">+ Einsatz erfassen</span></div><button class="btn">Darstellung speichern</button><button type="button" class="btn alt" data-action="ux174ResetTheme">Darstellung auf Standard zurücksetzen</button></form>`}
 function applyTheme174(override){applyTheme187(override||designSettings174())}
-function previewTheme174(){const f=$('#appearance174');if(!f)return;const d=new FormData(f);applyTheme174({design:d.get('design'),mode:d.get('mode'),desktopMode:d.get('desktopMode'),accent:d.get('accent'),compact:d.has('compact'),motion:d.has('motion')});syncSwitchRoles1216()}
+function previewTheme174(){const f=$('#appearance174');if(!f)return;const d=new FormData(f);applyTheme174({design:d.get('design'),mode:d.get('mode'),desktopMode:d.get('desktopMode'),accent:d.get('accent'),compact:d.has('compact'),motion:d.has('motion')});syncSwitchRoles1216();syncNav1217()}
 const canonicalOrder174=()=>menuGroups.flatMap(g=>g.entries.map(([k])=>k));
 function completeOrder174(order){const base=canonicalOrder174();return [...new Set([...(Array.isArray(order)?order:[]).filter(k=>base.includes(k)),...base])]}
 let orderDraft174=null,orderGroup174=2,orderUndo174=[],orderMessage174='';
@@ -1116,7 +1198,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='widgetS
 function quarterCount101(items,year,month){const q=Math.floor(month/3);return items.filter(x=>typeof x.date==='string'&&x.date.slice(0,4)===String(year)&&/^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(x.date)&&Math.floor((Number(x.date.slice(5,7))-1)/3)===q).length}
 function homeMonthControls181(month,custom=false){return `<section class="home-period181" aria-label="Monatsübersicht"><div class="spaced"><button type="button" class="btn small alt" data-action="homePrevMonth" aria-label="Vorheriger Monat">‹</button><div class="home-month-title101"><strong>${esc(month)}</strong>${pref('v101-home','quarter',true)?`<small>${Math.floor(state.homeCalendarMonth/3)+1}. Quartal: ${quarterCount101(state.data.incidents,state.homeCalendarYear,state.homeCalendarMonth)} ${quarterCount101(state.data.incidents,state.homeCalendarYear,state.homeCalendarMonth)===1?'Einsatz':'Einsätze'}</small>`:''}</div><button type="button" class="btn small alt" data-action="homeNextMonth" aria-label="Nächster Monat">›</button></div><div class="home-period-tools181"><label>Monat auswählen<input type="month" id="homeMonth184" value="${state.homeCalendarYear}-${String(state.homeCalendarMonth+1).padStart(2,'0')}"></label>${btn('Aktueller Monat','homeToday181')}</div></section>`}
 function myApp181(){const work=sortMenu172(menuGroups[1].entries).map(x=>x[0]).filter(departmentVisible),education=sortMenu172(menuGroups[3].entries).map(x=>x[0]).filter(departmentVisible);return `<h1>Meine App</h1><h2 class="menu-section184">Einsätze, Dienste & Organisation</h2><div class="nav-links174">${work.map(k=>navLink174(k)).join('')}</div><h2 class="menu-section184">Ausbildung & Erfolge</h2><div class="nav-links174">${education.map(k=>navLink174(k)).join('')}</div>${navLink174('settingsApp','Startseite und persönliche Navigation anpassen')}`}
-function system181(){return `<h1>Daten & System</h1><div class="nav-links174">${navLink174('settingsData','JSON-Sicherung, Abgleich und Wiederherstellung')}${navLink174('exportsPage','Dateien und Fachbereichsexporte')}${navLink174('trash','Gelöschte Einträge wiederherstellen')}</div><section class="panel"><h2>Systeminformationen</h2><button type="button" class="btn alt" data-tutorial183>Kurze Einführung erneut ansehen</button><p>FF-Tracker 1.12.16 · Lokale Konten</p><p>${tables.length} Datenbereiche · Datenbankschema 12</p></section>${dataCounts186()}`}
+function system181(){return `<h1>Daten & System</h1><div class="nav-links174">${navLink174('settingsData','JSON-Sicherung, Abgleich und Wiederherstellung')}${navLink174('exportsPage','Dateien und Fachbereichsexporte')}${navLink174('trash','Gelöschte Einträge wiederherstellen')}</div><section class="panel"><h2>Systeminformationen</h2><button type="button" class="btn alt" data-tutorial183>Kurze Einführung erneut ansehen</button><p>FF-Tracker 1.12.17 · Lokale Konten</p><p>${tables.length} Datenbereiche · Datenbankschema 12</p></section>${dataCounts186()}`}
 function incidentSettings181(){return `<h1>Einsätze anpassen</h1><div class="nav-links174">${['keywords','vehicles','positions','settingsInputFavorites','settingsRates'].map(k=>navLink174(k)).join('')}</div>`}
 function dutySettings181(){return `<h1>Dienste anpassen</h1><div class="nav-links174">${['categories','dutyTemplates182','settingsRates'].map(k=>navLink174(k)).join('')}</div>`}
 function publicSettings181(){return `<h1>Öffentlichkeitsarbeit anpassen</h1><div class="nav-links174">${['publicTemplates','publicSnippets172','publicHashtags172','publicPlatforms'].map(k=>navLink174(k)).join('')}</div>`}
@@ -1335,7 +1417,7 @@ export async function beginGuidedTour1114(){
  };
 }
 
-// 1.12.16: local, independently documented special-function compensation.
+// 1.12.17: local, independently documented special-function compensation.
 function roleRecords125(){return records125(state.data.preferences||[])}
 function roleYear125(){const y=Number(state.roleYear125);return Number.isInteger(y)&&y>=1900&&y<=2200?y:new Date().getFullYear()}
 function rolePaySummary125(y){
@@ -1390,6 +1472,9 @@ document.addEventListener('submit',async e=>{
 });
 document.addEventListener('click',e=>{
  const summary=e.target.closest?.('summary');if(!summary||e.target.closest?.('button,a,input,select,textarea'))return;
- const d=summary.parentElement;if(d?.tagName!=='DETAILS'||d.open)return;
+ const d=summary.parentElement;if(d?.tagName!=='DETAILS'||e.defaultPrevented)return;
+ if(d.matches('.setting-card174')&&motion1217()&&typeof d.animate==='function'){e.preventDefault();animateDetail1217(d);return}
+ const running=detailMotion1217.get(d);if(running){running.height.finish();if(detailMotion1217.get(d)===running){d.open=running.opening;delete d.dataset.closing1217;detailMotion1217.delete(d);running.height.cancel();running.content.forEach(a=>a.cancel())}}
+ if(d.open)return;
  d.classList.add('ux-open125');setTimeout(()=>d.classList.remove('ux-open125'),240);
 },true);

@@ -1,3 +1,11 @@
+1.12.17 – 02.01.2027
+- Modern/Minimal: kompakter, iOS-inspirierter Navigationsdock auf kleinen Displays; vier vorhandene Ziele bleiben einschließlich Profilbelegung erhalten. Sichtbare Beschriftungen, Sicherheitsabstand und ausgeblendeter Dock bei Texteingabe.
+- Gleitender Auswahlindikator (245 ms), sanftes Öffnen/Schließen der Einstellungskarten (295/245 ms), zurückhaltende Antippreaktion (130 ms). Keine künstliche Wartezeit.
+- Dezentes Erfolgsfeedback nach bestätigter Speicherung; Animation für länger tatsächlich laufende, bereits gesperrte Speichervorgänge.
+- App- und Systemeinstellung zur Bewegungsreduktion berücksichtigt; Classic, XP und MP behalten die bisherige Navigation und Optik. Keine neuen Abhängigkeiten oder Datenbank-/Konten-/Berechnungsänderungen; Offline-Cache aktualisiert.
+
+Prüfung: Chromium: sechs Bildschirmbreiten (320–1366 px), alle fünf Designs, Maus-/Tastatur-/Touch-Interaktion, Profilnavigation (Standardbelegung), Richtungswechsel, schnelle Akkordeon-Wechsel, Speichern mit und ohne simuliert verzögerte Transaktionsbestätigung, Formularfokus, App-/Systembewegungsreduktion, Update vom Vorgänger mit erhaltenem Testdatensatz und Offline-Neustart bei abgeschaltetem lokalen Webserver bestanden. Chromium-Offlinesimulation zeigte zusätzlich einen Reload-Timeout; realer iPhone-/Safari-Test und Live-Deployment stehen aus.
+
 1.12.16 – 02.01.2027
 - Richtungsabhängige Slide-Übergänge bei Monatswechseln auf Startseite, Kalender und Jahresabrechnung; Pfeile bleiben an derselben Stelle und Tastaturfokus erhalten. Ohne Ladeverzögerung.
 - Modern und Minimal: animierte Ein-/Aus-Schalter für ausgewählte binäre Einstellungen und Formularoptionen, beweglicher Monat/Agenda-Indikator, rotierende Aufklapp-Pfeile. Mehrfachauswahl und Aufgaben bleiben Checkboxen. Classic, XP und MP behalten die eigenständige Optik.
