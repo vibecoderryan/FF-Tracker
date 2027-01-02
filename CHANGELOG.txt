@@ -1,3 +1,10 @@
+FF-Tracker 1.12.10 – 02.01.2027
+- Menü → Einsätze & Dienste: nur zwei Haupteinträge. Jeweils ein kleines Untermenü mit Erfassung und eigenständiger Übersicht. Die direkte Erfassung über die Hauptnavigation und bestehende Schnellaktionen bleibt erhalten.
+- Einsatzübersicht und Dienstübersicht: platzsparendes Diagrammsymbol direkt neben „Erfassen“. Öffnet die jeweilige Statistik auch bei eigenen Arbeitsbereichsprofilen; der gewählte Statistikzeitraum bleibt unverändert. Zurück führt wieder zur Liste.
+- Diensterfassung mit unveränderten Vorlagen und Formular; separate Dienstübersicht mit Jahres- und Kategoriefilter, gespeicherten Filtern, Gesamtzeit, Bearbeiten/Löschen und Anzeige in 60er-Schritten. Lehrgangsstunden sind weiterhin separat ausgewiesen und berücksichtigen das gewählte Jahr. Jahresfilter der Listen bezieht sich auf das Startdatum.
+- Bestehende Datenbank, Konto-/Sitzungs-IDs, IndexedDB-Schema (Version 12, 29 Stores), Backup, Vergütung, Statistiken, App-Icon, Tutorial und fünf Designs unverändert. Versionsspezifische App-Dateien und Cache.
+- Prüfung: JS-Syntax, Import-/Asset-/Cache-Verweise, ZIP-Integrität, Start mit vorhandenem Konto, Standard- und eigenem Profil, Filter, Listen/Paginierung, Statistik-Direktzugriff und Zurücknavigation, vorangegangene Statistik-, Vergütungs-, Erinnerungs-, Design- und Backup-Tests. Laufzeitprüfungen mit simuliertem DOM/IndexedDB; kein echter iPhone-/Chromium-Layouttest, da lokale Chromium-Startdatei ohne Browser-Binärdatei vorliegt.
+
 FF-Tracker 1.12.9 – 02.01.2027
 - Einsatzerfassung: kleines Plus direkt an der Stichwortauswahl, auch ohne vorhandene Vorlagen. Validierte Stichwörter werden gespeichert und im aktuellen Formular ausgewählt; Datum, Fahrzeug, Position, Tarif, ASÜ und Entwurf bleiben erhalten. Keine Einsatzliste unter dem Eingabeformular.
 - Menü → Einsätze & Dienste → Einsatzübersicht: eigenständiger Verlauf mit Jahres-, Fahrzeug- und Positionsfilter, gespeicherten Filtern, ASÜ-Nachweisen, Bearbeiten und Löschen. Anzeige in 60er-Schritten reduziert die Zahl gleichzeitig gerenderter Einträge. Neue Einsätze weiterhin über Erfassen; beim Bearbeiten aus der Liste Rückkehr zur Liste.
